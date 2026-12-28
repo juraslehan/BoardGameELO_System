@@ -37,3 +37,4 @@ Recommended to leave alone for now: K, speed bonus, faction scale, and the side 
 ## Later
 - Discuss the best league points and rules for a new league, then build league standings. Separate from Elo. In progress: the suggestion, open points and questions are in `dune/league_rules_draft.md`, nothing decided yet
 - A more complex statistical and prediction model that includes interactions (player combinations, faction combinations, player with faction). It may also adjust the Elo rules, but only if it beats equal odds on unseen games (not before about 30 games)
+- Let the other players see the current rankings, Elo, league standings and statistics. Either an app or reports that Jura sends to the group; not decided yet
