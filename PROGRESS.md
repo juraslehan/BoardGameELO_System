@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** steps 1-8 finished. Dune is complete up to game 14, War of the Ring up to game 8. **Next:** step 9, starting similar projects.
+**Now:** all steps finished. Dune is complete up to game 14, War of the Ring up to game 8. **Next:** record new games, and see Later for ideas.
 
 After War of the Ring game 24, test the side and expansion effects again.
 
@@ -15,7 +15,7 @@ Still to add: the official Fate of Erebor rules sheet from the game box, typed u
 - [x] **6. War of the Ring:** rules agreed, the same scripts as Dune, `record-wotr-game` skill, and a section in the guide
 - [x] **7. Rules help:** `rules-question` skill answers from the rulebooks with a citation, and searches online for a consensus only when they do not settle it
 - [x] **8. Adding new board games:** checklists in `HOW_TO_USE.md` for a new War of the Ring expansion and for a new game, with Root and War for Arrakis as examples. No new game is planned
-- [ ] **9. Starting similar projects:** reusable instructions for Claude to set up a project like this one (git, folder structure, notes, working rules); decide where to keep them
+- [x] **9. Starting similar projects:** `NEW_PROJECT.md` in the folder above this repo, with setup steps, working rules and GitHub help. It is kept outside this repo
 
 ## Later
 - Discuss the best league points and rules for a new league, then build league standings. Separate from Elo
