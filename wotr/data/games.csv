@@ -1,0 +1,9 @@
+game_order,winning_team,victory_condition,exp_kings,exp_warriors,exp_erebor,exp_lords,shadow_sauron,shadow_saruman,free_gondor,free_rohan,individual_win,rule_understanding_lvl,is_league_game
+1,Shadow,military_shadow,1,0,0,0,Jura,Konrad,Stef,Dominik,Konrad,1,0
+2,Free,ring,0,1,0,0,Dominik,Stef,Konrad,Jura,Jura,1,0
+3,Free,ring,1,1,0,0,Konrad,Dominik,Jura,Stef,Stef,1,0
+4,Shadow,corruption,1,1,1,0,Stef,Jura,Dominik,Konrad,Stef,1,0
+5,Free,ring,0,0,0,1,Jura,Dominik,Stef,Konrad,Konrad,1,0
+6,Shadow,military_shadow,0,0,0,1,Konrad,Stef,Jura,Dominik,Konrad,2,0
+7,Free,ring,1,0,0,1,Stef,Dominik,Konrad,Jura,Jura,2,0
+8,Free,ring,1,0,0,1,Konrad,Jura,Dominik,Stef,Dominik,2,0

@@ -1,0 +1,16 @@
+game_order,is_league,league,num_players,end_round,is_time_limit,outcome
+0,0,,6,7,0,alliance
+1,1,1,6,3,0,alliance
+2,1,1,5,2,0,solo
+3,1,1,6,7,1,tie
+4,1,1,5,7,1,solo
+5,1,1,5,10,0,alliance
+6,1,1,6,7,0,alliance
+7,1,1,6,9,1,solo
+8,1,1,6,3,0,alliance
+9,1,1,6,7,0,alliance
+10,1,1,5,5,0,alliance
+11,1,1,6,3,0,solo
+12,1,1,6,9,0,alliance
+13,0,,6,5,0,alliance
+14,0,,6,10,0,alliance

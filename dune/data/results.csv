@@ -1,0 +1,87 @@
+game_order,player,faction,won
+0,Stef,Atreides,1
+0,Ari,Bene Gesserit,0
+0,Balog,Richese,0
+0,Guza,Harkonnen,0
+0,Jura,Ixian,1
+0,Oleksi,Spacing Guild,0
+1,Stef,Ixian,1
+1,Konrad,Emperor,1
+1,Ari,Richese,0
+1,Balog,Atreides,0
+1,Severinac,Harkonnen,0
+1,Jura,Bene Gesserit,0
+2,Ari,Moritani,1
+2,Guza,Harkonnen,0
+2,Balog,Atreides,0
+2,Oleksi,Tleilaxu,0
+2,Konrad,Ixian,0
+3,Ari,Fremen,0
+3,Oleksi,Ixian,0
+3,Guza,Atreides,0
+3,Stef,Emperor,0
+3,Konrad,CHOAM,0
+3,Jura,Spacing Guild,0
+4,Ari,Emperor,0
+4,Jura,Fremen,0
+4,Konrad,Spacing Guild,1
+4,Guza,Harkonnen,0
+4,Oleksi,CHOAM,0
+5,Stef,Atreides,1
+5,Jura,Spacing Guild,0
+5,Ari,Fremen,0
+5,Guza,Harkonnen,1
+5,Martin,Emperor,0
+6,Ari,Ixian,0
+6,Oleksi,Bene Gesserit,0
+6,Guza,Emperor,0
+6,Stef,Fremen,1
+6,Konrad,Moritani,1
+6,Jura,Harkonnen,0
+7,Ari,Moritani,0
+7,Balog,Harkonnen,0
+7,Konrad,Atreides,0
+7,Stef,Bene Gesserit,0
+7,Jura,Emperor,0
+7,Guza,Fremen,1
+8,Konrad,Ecaz,0
+8,Stef,Ixian,0
+8,Dominik,Spacing Guild,1
+8,Balog,Bene Gesserit,0
+8,Ari,Moritani,1
+8,Jura,CHOAM,0
+9,Konrad,Atreides,0
+9,Stef,Emperor,0
+9,Balog,Spacing Guild,0
+9,Ari,Bene Gesserit,1
+9,Jura,Harkonnen,0
+9,Guza,Moritani,1
+10,Balog,CHOAM,0
+10,Dominik,Ecaz,0
+10,Stef,Harkonnen,1
+10,Konrad,Atreides,0
+10,Jura,Emperor,1
+11,Severinac,Emperor,0
+11,Stef,Bene Gesserit,0
+11,Balog,CHOAM,0
+11,Konrad,Fremen,0
+11,Ari,Richese,0
+11,Jura,Atreides,1
+12,Stef,Atreides,1
+12,Ari,Harkonnen,0
+12,Konrad,Bene Gesserit,1
+12,Guza,Spacing Guild,0
+12,Jura,Ixian,0
+12,Balog,Tleilaxu,0
+13,Dominik,Spacing Guild,0
+13,Stef,Ixian,1
+13,Guza,Fremen,0
+13,Konrad,Atreides,1
+13,Filip,Emperor,0
+13,Jura,Tleilaxu,0
+14,Konrad,Harkonnen,1
+14,Stef,Fremen,0
+14,Dominik,Spacing Guild,1
+14,Ari,Bene Gesserit,0
+14,Balog,Tleilaxu,0
+14,Jura,Ecaz,0

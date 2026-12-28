@@ -1,0 +1,87 @@
+game_order,player,faction,num_players_in_game,end_round,is_tie,is_alliance_win,won,is_league,is_time_limit
+1,Stef,Ixian,6,3,FALSE,TRUE,1,1,0
+1,Konrad,Emperor,6,3,FALSE,TRUE,1,1,0
+1,Ari,Richese,6,3,FALSE,TRUE,0,1,0
+1,Balog,Atreides,6,3,FALSE,TRUE,0,1,0
+1,Severinac,Harkonnen,6,3,FALSE,TRUE,0,1,0
+1,Jura,Bene Gesserit,6,3,FALSE,TRUE,0,1,0
+2,Ari,Moritani,5,2,FALSE,FALSE,1,1,0
+2,Guza,Harkonnen,5,2,FALSE,FALSE,0,1,0
+2,Balog,Atreides,5,2,FALSE,FALSE,0,1,0
+2,Oleksi,Tleilaxu,5,2,FALSE,FALSE,0,1,0
+2,Konrad,Ixian,5,2,FALSE,FALSE,0,1,0
+3,Ari,Fremen,6,7,TRUE,FALSE,0,1,1
+3,Oleksi,Ixian,6,7,TRUE,FALSE,0,1,1
+3,Guza,Atreides,6,7,TRUE,FALSE,0,1,1
+3,Stef,Emperor,6,7,TRUE,FALSE,0,1,1
+3,Konrad,CHOAM,6,7,TRUE,FALSE,0,1,1
+3,Jura,Spacing Guild,6,7,TRUE,FALSE,0,1,1
+4,Ari,Emperor,5,7,FALSE,FALSE,0,1,1
+4,Jura,Fremen,5,7,FALSE,FALSE,0,1,1
+4,Konrad,Spacing Guild,5,7,FALSE,FALSE,1,1,1
+4,Guza,Harkonnen,5,7,FALSE,FALSE,0,1,1
+4,Oleksi,CHOAM,5,7,FALSE,FALSE,0,1,1
+5,Stef,Atreides,5,10,FALSE,TRUE,1,1,0
+5,Jura,Spacing Guild,5,10,FALSE,TRUE,0,1,0
+5,Ari,Fremen,5,10,FALSE,TRUE,0,1,0
+5,Guza,Harkonnen,5,10,FALSE,TRUE,1,1,0
+5,Martin,Emperor,5,10,FALSE,TRUE,0,1,0
+6,Ari,Ixian,6,7,FALSE,TRUE,0,1,0
+6,Oleksi,Bene Gesserit,6,7,FALSE,TRUE,0,1,0
+6,Guza,Emperor,6,7,FALSE,TRUE,0,1,0
+6,Stef,Fremen,6,7,FALSE,TRUE,1,1,0
+6,Konrad,Moritani,6,7,FALSE,TRUE,1,1,0
+6,Jura,Harkonnen,6,7,FALSE,TRUE,0,1,0
+7,Ari,Moritani,6,9,FALSE,FALSE,0,1,1
+7,Balog,Harkonnen,6,9,FALSE,FALSE,0,1,1
+7,Konrad,Atreides,6,9,FALSE,FALSE,0,1,1
+7,Stef,Bene Gesserit,6,9,FALSE,FALSE,0,1,1
+7,Jura,Emperor,6,9,FALSE,FALSE,0,1,1
+7,Guza,Fremen,6,9,FALSE,FALSE,1,1,1
+8,Konrad,Ecaz,6,3,FALSE,TRUE,0,1,0
+8,Stef,Ixian,6,3,FALSE,TRUE,0,1,0
+8,Dominik,Spacing Guild,6,3,FALSE,TRUE,1,1,0
+8,Balog,Bene Gesserit,6,3,FALSE,TRUE,0,1,0
+8,Ari,Moritani,6,3,FALSE,TRUE,1,1,0
+8,Jura,CHOAM,6,3,FALSE,TRUE,0,1,0
+9,Konrad,Atreides,6,7,FALSE,TRUE,0,1,0
+9,Stef,Emperor,6,7,FALSE,TRUE,0,1,0
+9,Balog,Spacing Guild,6,7,FALSE,TRUE,0,1,0
+9,Ari,Bene Gesserit,6,7,FALSE,TRUE,1,1,0
+9,Jura,Harkonnen,6,7,FALSE,TRUE,0,1,0
+9,Guza,Moritani,6,7,FALSE,TRUE,1,1,0
+10,Balog,CHOAM,5,5,FALSE,TRUE,0,1,0
+10,Dominik,Ecaz,5,5,FALSE,TRUE,0,1,0
+10,Stef,Harkonnen,5,5,FALSE,TRUE,1,1,0
+10,Konrad,Atreides,5,5,FALSE,TRUE,0,1,0
+10,Jura,Emperor,5,5,FALSE,TRUE,1,1,0
+11,Severinac,Emperor,6,3,FALSE,FALSE,0,1,0
+11,Stef,Bene Gesserit,6,3,FALSE,FALSE,0,1,0
+11,Balog,CHOAM,6,3,FALSE,FALSE,0,1,0
+11,Konrad,Fremen,6,3,FALSE,FALSE,0,1,0
+11,Ari,Richese,6,3,FALSE,FALSE,0,1,0
+11,Jura,Atreides,6,3,FALSE,FALSE,1,1,0
+12,Stef,Atreides,6,9,FALSE,TRUE,1,1,0
+12,Ari,Harkonnen,6,9,FALSE,TRUE,0,1,0
+12,Konrad,Bene Gesserit,6,9,FALSE,TRUE,1,1,0
+12,Guza,Spacing Guild,6,9,FALSE,TRUE,0,1,0
+12,Jura,Ixian,6,9,FALSE,TRUE,0,1,0
+12,Balog,Tleilaxu,6,9,FALSE,TRUE,0,1,0
+0,Stef,Atreides,6,7,FALSE,TRUE,1,0,0
+0,Ari,Bene Gesserit,6,7,FALSE,TRUE,0,0,0
+0,Balog,Richese,6,7,FALSE,TRUE,0,0,0
+0,Guza,Harkonnen,6,7,FALSE,TRUE,0,0,0
+0,Jura,Ixian,6,7,FALSE,TRUE,1,0,0
+0,Oleksi,Spacing Guild,6,7,FALSE,TRUE,0,0,0
+13,Dominik,Spacing Guild,6,5,FALSE,TRUE,0,0,0
+13,Stef,Ixian,6,5,FALSE,TRUE,1,0,0
+13,Guza,Fremen,6,5,FALSE,TRUE,0,0,0
+13,Konrad,Atreides,6,5,FALSE,TRUE,1,0,0
+13,Filip,Emperor,6,5,FALSE,TRUE,0,0,0
+13,Jura,Tleilaxu,6,5,FALSE,TRUE,0,0,0
+14,Konrad,Harkonnen,6,10,FALSE,TRUE,1,0,0
+14,Stef,Fremen,6,10,FALSE,TRUE,0,0,0
+14,Dominik,Spacing Guild,6,10,FALSE,TRUE,1,0,0
+14,Ari,Bene Gesserit,6,10,FALSE,TRUE,0,0,0
+14,Balog,Tleilaxu,6,10,FALSE,TRUE,0,0,0
+14,Jura,Ecaz,6,10,FALSE,TRUE,0,0,0
