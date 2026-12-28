@@ -3,15 +3,15 @@
 You need Python and git. The scripts need no extra packages. Run all commands from the main folder of the repo. On Mac or Linux, use `python3` instead of `py`.
 
 ## Look something up
-| Question | Where |
-|---|---|
-| Who is leading? | `dune/standings.md` |
-| Why did the ratings change? | `dune/updates.md` |
-| What happened in a game? | `dune/history.md` |
-| Who wins most, and with which factions? | `dune/stats.md` |
-| How does the Elo work? | `dune/decisions.md` |
+| Question | Dune | War of the Ring |
+|---|---|---|
+| Who is leading? | `dune/standings.md` | `wotr/standings.md` |
+| Why did the ratings change? | `dune/updates.md` | `wotr/updates.md` |
+| What happened in a game? | `dune/history.md` | `wotr/history.md` |
+| Who wins most, and with what? | `dune/stats.md` | `wotr/stats.md` |
+| How does the Elo work? | `dune/decisions.md` | `wotr/decisions.md` |
 
-Do not edit `standings.md`, `history.md`, `updates.md` or `stats.md` for Dune by hand. The scripts write them.
+Do not edit `standings.md`, `history.md`, `updates.md` or `stats.md` by hand. The scripts write them.
 
 ## Add a Dune game
 1. Get the latest version: `git pull`
@@ -49,16 +49,51 @@ results.csv    15,Stef,Atreides,1
                (one row for each other player)
 ```
 
+## Add a War of the Ring game
+1. Get the latest version: `git pull`
+2. Add one row to the end of `wotr/data/games.csv`:
+
+   | Column | What to enter |
+   |---|---|
+   | `game_order` | the next number |
+   | `winning_team` | `Shadow` or `Free` |
+   | `victory_condition` | `military_shadow` or `corruption` if Shadow won, `ring` or `military_free` if the Free Peoples won |
+   | `exp_kings`, `exp_warriors`, `exp_erebor`, `exp_lords` | 1 for each expansion used, otherwise 0 |
+   | `shadow_sauron`, `shadow_saruman`, `free_gondor`, `free_rohan` | the player in each role |
+   | `individual_win` | the player who got the individual win, always from the winning team |
+   | `rule_understanding_lvl` | how well the group understood the rules: the same as the last game, or one higher if you discovered a rule you had missed before. Recorded but not used |
+   | `is_league_game` | 1 for a league game, otherwise 0 |
+
+   Spell player names exactly as before, because a different spelling becomes a new player.
+3. Check the data: `py wotr/check.py`. Fix anything it reports until it says OK.
+4. Preview the new standings: `py wotr/elo.py`. This saves nothing.
+5. Save them with a short reason: `py wotr/elo.py "Game 9: what happened"`. Run this once per game, because every run adds an entry to `updates.md`.
+6. Update the statistics: `py wotr/stats.py`
+7. Share it:
+
+   ```
+   git add wotr
+   git commit -m "Add War of the Ring game 9"
+   git push
+   ```
+
+Example, game 8: the Free Peoples won with the ring, using Kings and Lords, and Dominik got the individual win as Gondor:
+
+```
+8,Free,ring,1,0,0,1,Konrad,Jura,Dominik,Stef,Dominik,2,0
+```
+
 ## Predict a planned game
-`py dune/predict.py "Stef:Atreides, Ari:Emperor, Jura:Fremen"`, with every player and their faction.
+**Dune:** `py dune/predict.py "Stef:Atreides, Ari:Emperor, Jura:Fremen"`, with every player and their faction.
 
 It prints each player's expected share of the win. The shares add up to 100%, and an alliance win is split between the two allies. The chance of being among the winners is therefore higher than the share. The script also shows how well the Elo has predicted past games compared with equal odds. So far it is no better, so treat the predictions as fun.
 
+**War of the Ring:** `py wotr/predict.py "Stef:Sauron, Jura:Saruman, Konrad:Gondor, Dominik:Rohan"`, with one player for each of the four roles.
+
+It prints each team's chance of winning. Swapping roles between two partners changes nothing. These predictions are also no better than equal odds so far.
+
 ## Fix a mistake in an old game
-Correct the row in `dune/data/`, then do steps 4 to 8 with a reason such as "Corrected the faction in game 12". All games are replayed, so later ratings update too.
+Correct the row in `dune/data/` or `wotr/data/`, then follow the steps for adding a game from the data check onwards, with a reason such as "Corrected the faction in game 12". All games are replayed, so later ratings update too.
 
 ## Change the Elo rules
-The four main settings are in `SETTINGS` at the top of `dune/elo.py`. Agree the change first, note it in `dune/decisions.md`, then do steps 5, 6 and 8 with a reason that explains it to the players.
-
-## War of the Ring
-Not covered yet. Its standings still use the old rules.
+The main settings are at the top of `dune/elo.py` and `wotr/elo.py`. Agree the change first and note it in that game's `decisions.md`. Then preview the standings, save them with a reason that explains the change to the players, and share it.

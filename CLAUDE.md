@@ -4,11 +4,10 @@ Tracks results, Elo and statistics for two board games with separate ratings: Du
 
 ## Working rules
 - Work step by step. `PROGRESS.md` holds the order of work; read it when asked what is next, and update it when a step is finished.
-- Do not start War of the Ring Elo work until the Dune steps are done.
 - Agree Elo rule changes with Jura before editing code, and record the decision in that game's `decisions.md`.
 - Edit data only in `data/`. Never invent missing game details; ask.
-- Run `py dune/check.py` after every Dune data change.
-- After a new Dune game or an Elo rule change, run `py dune/elo.py "reason"`. The reason goes into `dune/updates.md` for the players, so say plainly what changed and why.
+- Run `py dune/check.py` or `py wotr/check.py` after every data change in that game.
+- After a new game or an Elo rule change, run `py dune/elo.py "reason"` or `py wotr/elo.py "reason"`. The reason goes into that game's `updates.md` for the players, so say plainly what changed and why.
 - Commit when Jura asks. Push only when Jura asks.
 - The repo is public: use only the player names already in the data, and no emails or private links.
 
