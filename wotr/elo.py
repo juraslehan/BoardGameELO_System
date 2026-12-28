@@ -33,8 +33,16 @@ def share(own, other):
     return 1 / (1 + 10 ** ((other - own) / 400))
 
 
+def team_chances(teams, rating, played):
+    """Return each team's chance of winning and the strength of each player."""
+    strength = {p: BASE + trust(played[p]) * (rating.get(p, BASE) - BASE) for pair in teams.values() for p in pair}
+    average = {team: sum(strength[p] for p in pair) / 2 for team, pair in teams.items()}
+    shadow = share(average["Shadow"], average["Free"])
+    return {"Shadow": shadow, "Free": 1 - shadow}, strength
+
+
 def replay():
-    """Return the final ratings and one history entry per game."""
+    """Return the final ratings, the games played and one history entry per game."""
     rating, played = {}, Counter()
     team_wins, victories, individual_wins = Counter(), Counter(), Counter()
     history = []
@@ -42,16 +50,11 @@ def replay():
         winner, victory = g["winning_team"], g["victory_condition"]
         teams = {team: players_of(g, team) for team in TEAMS}
         weight = 1 if g["is_league_game"] == "1" else 0.5
-        strength = {}
-        for p in teams["Shadow"] + teams["Free"]:
-            rating.setdefault(p, BASE)
-            strength[p] = BASE + trust(played[p]) * (rating[p] - BASE)
-        average = {team: sum(strength[p] for p in pair) / 2 for team, pair in teams.items()}
+        expected, strength = team_chances(teams, rating, played)
         loser = "Free" if winner == "Shadow" else "Shadow"
-        upset = share(average[loser], average[winner])
 
         role = next(r for r in TEAMS[winner] if g[r] == g["individual_win"])
-        stake = K * weight * upset * rarity(victories[victory], team_wins[winner])
+        stake = K * weight * expected[loser] * rarity(victories[victory], team_wins[winner])
         bonus = INDIVIDUAL_BONUS * rarity(individual_wins[role], team_wins[winner])
         change = {}
         for team, pair in teams.items():
@@ -63,14 +66,14 @@ def replay():
                     change[p] = points * (1 + bonus * (p == g["individual_win"]))
 
         for p in change:
-            rating[p] += change[p]
+            rating[p] = rating.get(p, BASE) + change[p]
             played[p] += weight
         team_wins[winner] += 1
         victories[victory] += 1
         individual_wins[role] += 1
-        history.append({"game": g, "expected": {winner: 1 - upset, loser: upset}, "change": change,
+        history.append({"game": g, "expected": expected, "change": change,
                         "after": {p: rating[p] for p in change}})
-    return rating, history
+    return rating, played, history
 
 
 def by_rating(ratings):
@@ -131,7 +134,7 @@ def log_update(reason, old, ratings, last_game):
 
 
 if __name__ == "__main__":
-    ratings, history = replay()
+    ratings, _, history = replay()
     for player in by_rating(ratings):
         print(f"{player:10} {ratings[player]:5.0f}")
     if len(sys.argv) > 1:
