@@ -2,7 +2,7 @@
 
 **Now:** steps 1-4 finished, Dune is complete up to game 14. **Next:** step 6, War of the Ring.
 
-Start by going through `wotr/decisions.md` with Jura and settling the rules one at a time, comparing values as was done for Dune. Then build the `wotr/` versions of the Dune scripts (`check.py`, `elo.py`, `stats.py`, `predict.py`), the generated files, a recording skill and a section in `HOW_TO_USE.md`. The official standings stay on the old rules until the new ones are agreed.
+The rules are agreed (`wotr/decisions.md`), `wotr/check.py` and `wotr/elo.py` are built, and the new standings are official. Next: `stats.py`, `predict.py`, a recording skill and a section in `HOW_TO_USE.md`. After game 24, test the side and expansion effects again.
 
 Step 5 only needs Jura to read `HOW_TO_USE.md` and say if anything is unclear.
 

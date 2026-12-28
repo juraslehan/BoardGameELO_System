@@ -1,10 +1,10 @@
 # War of the Ring standings
 
-After game 8, using the **old Elo rules** (`wotr/legacy/wotr_elo.py`). To be reviewed in step 6.
+After game 8. See `updates.md` for what changed and why, and `history.md` for every game.
 
 | # | Player | Elo |
 |---|---|---|
-| 1 | Jura | 1046 |
-| 2 | Stef | 1042 |
-| 3 | Konrad | 1024 |
-| 4 | Dominik | 886 |
+| 1 | Stef | 1017 |
+| 2 | Konrad | 1017 |
+| 3 | Jura | 1016 |
+| 4 | Dominik | 950 |
