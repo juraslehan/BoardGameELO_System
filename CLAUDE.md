@@ -17,7 +17,7 @@ This is a private side project on a company subscription, so keep usage low.
 - Read only the files the task needs. Print summaries, not whole datasets.
 - Never open the files in `rules_full/` whole (about 480 KB). Use `rules.md` first, then grep for the specific rule.
 - Do not read `legacy/` unless comparing with the old Elo.
-- No subagents, workflows, web searches or connectors unless Jura asks.
+- No subagents, workflows, web searches or connectors unless Jura asks. Exception: a rules question that the rulebooks do not settle may be searched online (`rules-question` skill).
 - Keep replies short.
 - Keep project knowledge in this repo, not in Claude memory.
 
