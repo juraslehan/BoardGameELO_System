@@ -17,5 +17,8 @@ Parked until Dune is finished. These are carried over from earlier notes and wil
 ## To review
 - The parameters were never fitted; a re-fit was planned after game 12 or 24.
 - Check for the same uneven gains and losses found in Dune, especially in the individual-win bonus.
+- First finding from replaying the 8 games with the old rules: gains and losses nearly cancel out in every game (at most 1.3 points off), so the uneven gains seen in Dune do not appear here.
+- Rarity multipliers move quickly with so few games: a ring win was down to x0.60 by game 8, while the first individual win by Gondor got the maximum x3 on its bonus.
+- `wotr/legacy/wotr_elo.py` needs pandas, which is not installed.
 - When each factor should start to count.
 - Goal: try all 24 player and role combinations without repeats.
