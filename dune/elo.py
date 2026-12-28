@@ -21,9 +21,26 @@ def trust(games):
     return games / (games + TRUST_GAMES)
 
 
+def expected_shares(lineup, records, faction_scale):
+    """Return each player's expected share of the win and the Elo value of their faction."""
+    rating, played, faction_wins, faction_games = records
+    n = len(lineup)
+    faction_elo, strength = {}, {}
+    for player, faction in lineup.items():
+        games = faction_games.get(faction, 0)
+        win_rate = (faction_wins.get(faction, 0) + 1) / (games + n)
+        faction_elo[player] = 400 * math.log10(win_rate * n) * faction_scale * trust(games)
+        shrunk = trust(played.get(player, 0)) * (rating.get(player, BASE) - BASE)
+        strength[player] = 10 ** ((shrunk + faction_elo[player]) / 400)
+    return {p: s / sum(strength.values()) for p, s in strength.items()}, faction_elo
+
+
 def replay(k, speed_bonus, faction_scale, partner_scale):
-    """Return the final ratings and one history entry per game, leaving out ties."""
-    rating, played, faction_wins, faction_games = {}, {}, {}, {}
+    """Return the final records and one history entry per game, leaving out ties.
+
+    The records are ratings, games played, faction wins and faction games.
+    """
+    records = rating, played, faction_wins, faction_games = {}, {}, {}, {}
     history = []
     results = read("results.csv")
     for g in read("games.csv"):
@@ -35,15 +52,8 @@ def replay(k, speed_bonus, faction_scale, partner_scale):
         if g["outcome"] == "tie":
             continue
 
-        faction_elo, strength = {}, {}
-        for r in rows:
-            player, faction = r["player"], r["faction"]
-            games = faction_games.get(faction, 0)
-            win_rate = (faction_wins.get(faction, 0) + 1) / (games + n)
-            faction_elo[player] = 400 * math.log10(win_rate * n) * faction_scale * trust(games)
-            shrunk = trust(played.get(player, 0)) * (rating[player] - BASE)
-            strength[player] = 10 ** ((shrunk + faction_elo[player]) / 400)
-        expected = {p: s / sum(strength.values()) for p, s in strength.items()}
+        lineup = {r["player"]: r["faction"] for r in rows}
+        expected, faction_elo = expected_shares(lineup, records, faction_scale)
 
         if g["is_time_limit"] == "1":
             speed = end_round / 10
@@ -70,7 +80,7 @@ def replay(k, speed_bonus, faction_scale, partner_scale):
             faction_wins[faction] = faction_wins.get(faction, 0) + (1 / len(winners) if player in winners else 0)
         history.append({"game": g["game_order"], "expected": expected, "winners": winners, "change": change,
                         "after": {p: rating[p] for p in change}})
-    return rating, history
+    return records, history
 
 
 def by_rating(ratings):
@@ -135,7 +145,7 @@ def log_update(reason, old, ratings, last_game):
 
 
 if __name__ == "__main__":
-    ratings, history = replay(**SETTINGS)
+    (ratings, *_), history = replay(**SETTINGS)
     for player in by_rating(ratings):
         print(f"{player:10} {ratings[player]:5.0f}")
     if len(sys.argv) > 1:

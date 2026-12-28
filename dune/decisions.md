@@ -30,5 +30,6 @@
 - **Fitting:** refitting before each of games 8-14 predicted worse than the chosen settings, so there are too few games to fit yet. The old settings were fitted to earlier standings, not to game results. Any new fit should use game results and be tested on games it has not seen. With few games, prefer simple values.
 
 ## Known limits
+- Predictions use the Elo. Simple models from player and faction win records were tested on the first 15 games, and none was clearly better than the Elo or equal odds.
 - After 15 games the old Elo predicted winners no better than equal odds (log loss 1.75 against 1.74).
 - Each player is dealt 2 random factions and picks 1. Rejected factions are not recorded.

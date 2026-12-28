@@ -49,6 +49,11 @@ results.csv    15,Stef,Atreides,1
                (one row for each other player)
 ```
 
+## Predict a planned game
+`py dune/predict.py "Stef:Atreides, Ari:Emperor, Jura:Fremen"`, with every player and their faction.
+
+It prints each player's expected share of the win. The shares add up to 100%, and an alliance win is split between the two allies. The chance of being among the winners is therefore higher than the share. The script also shows how well the Elo has predicted past games compared with equal odds. So far it is no better, so treat the predictions as fun.
+
 ## Fix a mistake in an old game
 Correct the row in `dune/data/`, then do steps 4 to 8 with a reason such as "Corrected the faction in game 12". All games are replayed, so later ratings update too.
 
