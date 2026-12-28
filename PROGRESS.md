@@ -4,6 +4,8 @@
 
 After War of the Ring game 24, test the side and expansion effects again.
 
+Still to add: the official Fate of Erebor rules sheet from the game box, typed up from photos into `rules_full/wotr/`. Then update the `rules-question` skill, which uses an unofficial summary for now.
+
 ## Order of work
 - [x] **1. Foundation:** repo, split Dune data, data check, notes, War of the Ring folder
 - [x] **2. Dune Elo:** decisions settled, `dune/elo.py`, old and new standings compared, generated `standings.md` and `history.md`, update log in `updates.md`

@@ -22,7 +22,7 @@ Read `dune/rules.md` first for a Dune question, since it holds the house rules. 
 | `wotr/wotr3.pdf.txt` | Kings of Middle-earth |
 | `wotr/wotr4.pdf.txt` | Lords of Middle-earth |
 
-There is no rulebook for Fate of Erebor, only notes on combining it with other expansions, so its own rules need an online search.
+The official Fate of Erebor rules sheet from the game box is still to be added. Until then, its rules are summarised at https://rulespal.com/war-of-the-ring-the-fate-of-erebor/rulebook, which is unofficial, so give at most medium certainty when an answer rests on it.
 
 - Look for exceptions too: the FAQ, and the faction, card or expansion involved. A specific rule beats a general one.
 - Find the page from the page number printed in the text. In the Dune files it stands alone on a line at the start of its page. In the War of the Ring files it is part of the page header, such as `4 • War of the Ring`.
