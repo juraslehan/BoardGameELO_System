@@ -5,7 +5,7 @@
 - A non-league game counts half of a league game.
 - A solo win is worth as much as both allies' wins combined, so each ally gets 1/2.
 - Losing to an alliance costs 2/3 of losing to a solo win.
-- A tie changes nothing.
+- A tie changes nothing: no ratings, and no player or faction records.
 - A 6-player game counts 6/5 of a 5-player game, for wins and losses.
 - Time-limit games: gains and losses x `end_round / 10`, with no speed bonus.
 - Other games: an earlier finish means a bigger gain and a bigger loss.
@@ -16,12 +16,18 @@
 - Fix the faction smoothing: `(Fn + n)` instead of `(Fn + n / 2)`. The old version rated a faction with one loss above average.
 - Remove the final multipliers (gains x0.728, losses x1.116). They only made the rebuilt script match earlier standings.
 - Playing often may slowly raise a rating. This is accepted and encouraged.
+- K = 32 (was 64). Values 16-96 gave nearly the same order and none clearly predicted better than equal odds, so 32 was chosen to keep a visible spread without one game dominating. Review at about 30 games.
+- Speed bonus = 0.5 (was 0.796): each round earlier than round 10 adds 5% to gains and losses. Prediction differences were too small to decide it; 0.5 rewards fast wins and is easy to explain.
+- Faction scale = 0.5 (was 0.704): a simple middle value. The order was the same for every value from 0 to 1.
+- In a faction's record a solo win counts 1 and an alliance win counts 1/2. Before, both allies' factions got a full win, so average factions looked strong.
+- Partner scale = 400: an ally gains 12.5% less when the partner is 100 points stronger. The stronger ally gains more by the same rule; this is intended.
+- The partner effect compares both allies with their factions included (before, only the partner's faction counted).
+- Non-league games count fully in faction records. The half weight is about player performance, so it applies to ratings and player records only.
+- A player is ranked after one game.
+- Elo carries on between leagues and never resets. League points are separate.
 
-## Open, for step 2
-- **Fitting:** the old settings were fitted to earlier standings, not to game results. Any new fit should use game results and be tested on games it has not seen. With few games, prefer simple values.
-- **K:** 64 was chosen to spread the ratings out. Compare values.
-- **Speed bonus (0.796) and faction scale (0.704):** these were fitted to the earlier standings together with the multipliers, so they need choosing again.
-- **Partner scale (400):** confirm the size of the partner effect.
+## Open, for about 30 games
+- **Fitting:** refitting before each of games 8-14 predicted worse than the chosen settings, so there are too few games to fit yet. The old settings were fitted to earlier standings, not to game results. Any new fit should use game results and be tested on games it has not seen. With few games, prefer simple values.
 
 ## Known limits
 - After 15 games the old Elo predicted winners no better than equal odds (log loss 1.75 against 1.74).

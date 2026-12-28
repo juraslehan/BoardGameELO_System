@@ -1,6 +1,6 @@
 # War of the Ring Elo decisions
 
-Parked until Dune is finished. These are carried over from earlier notes and will be reviewed in step 5.
+Parked until Dune is finished. These are carried over from earlier notes and will be reviewed in step 6.
 
 ## Setup
 - Always 2 against 2: Shadow (Sauron, Saruman) against Free Peoples (Gondor, Rohan). One player also gets the individual win.

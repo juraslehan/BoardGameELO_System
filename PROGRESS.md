@@ -1,14 +1,16 @@
 # Progress
 
-**Now:** step 1 finished. **Next:** step 2, starting with K: replay all games with K at 16, 32, 48, 64 and 96, and show Jura the standings, the biggest single-game swing and how well each predicts winners. This does not change the official standings.
+**Now:** step 2 finished, the new Dune Elo is official. **Next:** step 3.
 
 ## Order of work
 - [x] **1. Foundation:** repo, split Dune data, data check, notes, War of the Ring folder
-- [ ] **2. Dune Elo:** settle the open decisions in `dune/decisions.md`, build `dune/elo.py`, compare old and new standings, generate `standings.md` and a game-by-game history
+- [x] **2. Dune Elo:** decisions settled, `dune/elo.py`, old and new standings compared, generated `standings.md` and `history.md`, update log in `updates.md`
 - [ ] **3. Recording and statistics:** `record-dune-game` skill, `dune/stats.py`
 - [ ] **4. Predictions:** simple win chances, compared with equal odds
-- [ ] **5. War of the Ring:** review its rules, then the same steps as Dune
+- [ ] **5. Working without Claude:** `HOW_TO_USE.md` covers adding Dune games and updating the standings; add statistics and predictions once they exist
+- [ ] **6. War of the Ring:** review its rules, then the same steps as Dune, including the guide
+- [ ] **7. Starting similar projects:** reusable instructions for Claude to set up a project like this one (git, folder structure, notes, working rules); decide where to keep them
 
 ## Later
-- League points, league standings and league rules
-- Let a model adjust the Elo rules, only if it beats equal odds on unseen games (not before about 30 games)
+- Discuss the best league points and rules for a new league, then build league standings. Separate from Elo
+- A more complex statistical and prediction model that includes interactions (player combinations, faction combinations, player with faction). It may also adjust the Elo rules, but only if it beats equal odds on unseen games (not before about 30 games)
