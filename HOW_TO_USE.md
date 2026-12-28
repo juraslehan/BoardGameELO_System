@@ -97,3 +97,24 @@ Correct the row in `dune/data/` or `wotr/data/`, then follow the steps for addin
 
 ## Change the Elo rules
 The main settings are at the top of `dune/elo.py` and `wotr/elo.py`. Agree the change first and note it in that game's `decisions.md`. Then preview the standings, save them with a reason that explains the change to the players, and share it.
+
+## Add a War of the Ring expansion
+1. In `wotr/data/games.csv`, add a column such as `exp_newname` next to the other expansions, with 0 for every old game.
+2. Add the column to `FLAGS` in `wotr/check.py` and the name to `EXPANSIONS` in `wotr/stats.py`.
+3. If it adds a new way to win, add it to `VICTORIES` in `wotr/check.py`. The victory rarity rule in `wotr/elo.py` assumes two ways per team, so agree how to change it first.
+4. Add it to the table in this guide, the example row, and the `record-wotr-game` and `rules-question` skills. Put its rules in `rules_full/wotr/`.
+5. Run `py wotr/check.py` and `py wotr/stats.py`. The ratings should not change.
+
+## Add a new board game
+Every game gets its own folder and its own ratings. Start from the game that is most similar:
+
+| The new game has | Start from | Example |
+|---|---|---|
+| Players against each other, each with a faction | `dune/` | Root |
+| Two fixed sides | `wotr/` | War for Arrakis |
+
+1. Copy the scripts and the layout of the data files. Leave out the results and `legacy/`.
+2. Decide what to record for each game, then adapt `check.py` to it.
+3. Agree the Elo rules and write them in the new `decisions.md`. Good to reuse: everyone starts at 1000, K = 32, non-league games count half, and records gain trust gradually. Rethink everything specific to the old game, such as Dune's round limit and alliances, or the individual win in War of the Ring.
+4. Adapt `elo.py`, then `stats.py` and `predict.py`.
+5. Add a recording skill, the rulebooks, and the game's section in this guide and in `CLAUDE.md`.
