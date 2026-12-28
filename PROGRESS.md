@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** step 1 finished. **Next:** step 2, starting with the open Elo decisions.
+**Now:** step 1 finished. **Next:** step 2, starting with K: replay all games with K at 16, 32, 48, 64 and 96, and show Jura the standings, the biggest single-game swing and how well each predicts winners. This does not change the official standings.
 
 ## Order of work
 - [x] **1. Foundation:** repo, split Dune data, data check, notes, War of the Ring folder

@@ -18,6 +18,7 @@
 - Playing often may slowly raise a rating. This is accepted and encouraged.
 
 ## Open, for step 2
+- **Fitting:** the old settings were fitted to earlier standings, not to game results. Any new fit should use game results and be tested on games it has not seen. With few games, prefer simple values.
 - **K:** 64 was chosen to spread the ratings out. Compare values.
 - **Speed bonus (0.796) and faction scale (0.704):** these were fitted to the earlier standings together with the multipliers, so they need choosing again.
 - **Partner scale (400):** confirm the size of the partner effect.
