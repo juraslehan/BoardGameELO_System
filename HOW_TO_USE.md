@@ -8,9 +8,10 @@ You need Python and git. The scripts need no extra packages. Run all commands fr
 | Who is leading? | `dune/standings.md` |
 | Why did the ratings change? | `dune/updates.md` |
 | What happened in a game? | `dune/history.md` |
+| Who wins most, and with which factions? | `dune/stats.md` |
 | How does the Elo work? | `dune/decisions.md` |
 
-Do not edit `standings.md`, `history.md` or `updates.md` for Dune by hand. The script writes them.
+Do not edit `standings.md`, `history.md`, `updates.md` or `stats.md` for Dune by hand. The scripts write them.
 
 ## Add a Dune game
 1. Get the latest version: `git pull`
@@ -30,7 +31,8 @@ Do not edit `standings.md`, `history.md` or `updates.md` for Dune by hand. The s
 4. Check the data: `py dune/check.py`. Fix anything it reports until it says OK.
 5. Preview the new standings: `py dune/elo.py`. This saves nothing.
 6. Save them with a short reason: `py dune/elo.py "Game 15: what happened"`. Run this once per game, because every run adds an entry to `updates.md`.
-7. Share it:
+7. Update the statistics: `py dune/stats.py`
+8. Share it:
 
    ```
    git add dune
@@ -48,10 +50,10 @@ results.csv    15,Stef,Atreides,1
 ```
 
 ## Fix a mistake in an old game
-Correct the row in `dune/data/`, then do steps 4 to 7 with a reason such as "Corrected the faction in game 12". All games are replayed, so later ratings update too.
+Correct the row in `dune/data/`, then do steps 4 to 8 with a reason such as "Corrected the faction in game 12". All games are replayed, so later ratings update too.
 
 ## Change the Elo rules
-The four main settings are in `SETTINGS` at the top of `dune/elo.py`. Agree the change first, note it in `dune/decisions.md`, then do steps 5 to 7 with a reason that explains it to the players.
+The four main settings are in `SETTINGS` at the top of `dune/elo.py`. Agree the change first, note it in `dune/decisions.md`, then do steps 5, 6 and 8 with a reason that explains it to the players.
 
 ## War of the Ring
 Not covered yet. Its standings still use the old rules.
