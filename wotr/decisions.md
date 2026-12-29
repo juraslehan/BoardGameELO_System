@@ -7,7 +7,7 @@ Reviewed one rule at a time in step 6. `elo.py` uses the agreed rules.
 - Ratings are separate from Dune.
 
 ## Agreed
-- K = 32 (was 64), the same as Dune. Values 16-96 gave the same order and none predicted better than equal odds.
+- K = 64, raised from 32 on 29 December 2026 because there will be few games and the ratings barely moved (biggest change 11 points in 8 games). Dune stays at 32, where one game already moves a rating by up to 44. Values 16-96 gave the same order and none clearly predicted better than equal odds, so this makes results easier to see, not more accurate. Review after game 24.
 - A non-league game counts half of a league game.
 - A rarer victory condition is worth more to the winners and costs the losers more. The multiplier compares how often that team has won each way, stays between x0.5 and x2, and gains trust gradually: weight = team wins / (team wins + 6). Before, five ring wins already cut a ring win to x0.58, and a first Free military win would have counted x3.
 - An individual win adds 25% of a win, and the two losers split its cost. The winner's partner pays nothing. The bonus is bigger for the role that gets it less often within its team, with the same gradual trust and x0.5 to x2 limits as victory rarity, so it stays between 12.5% and 50% of a win.

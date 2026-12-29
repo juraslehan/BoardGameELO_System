@@ -4,7 +4,7 @@ After game 8. See `updates.md` for what changed and why, and `history.md` for ev
 
 | # | Player | Elo |
 |---|---|---|
-| 1 | Stef | 1017 |
-| 2 | Konrad | 1017 |
-| 3 | Jura | 1016 |
-| 4 | Dominik | 950 |
+| 1 | Stef | 1034 |
+| 2 | Konrad | 1031 |
+| 3 | Jura | 1030 |
+| 4 | Dominik | 904 |

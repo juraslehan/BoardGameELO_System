@@ -16,7 +16,7 @@
 - Fix the faction smoothing: `(Fn + n)` instead of `(Fn + n / 2)`. The old version rated a faction with one loss above average.
 - Remove the final multipliers (gains x0.728, losses x1.116). They only made the rebuilt script match earlier standings.
 - Playing often may slowly raise a rating. This is accepted and encouraged.
-- K = 32 (was 64). Values 16-96 gave nearly the same order and none clearly predicted better than equal odds, so 32 was chosen to keep a visible spread without one game dominating. Review at about 30 games.
+- K = 32 (was 64). Values 16-96 gave nearly the same order and none clearly predicted better than equal odds, so 32 was chosen to keep a visible spread without one game dominating. Confirmed on 29 December 2026: a higher K keeps the order and predicts slightly worse. Review after game 24.
 - Speed bonus = 0.5 (was 0.796): each round earlier than round 10 adds 5% to gains and losses. Prediction differences were too small to decide it; 0.5 rewards fast wins and is easy to explain.
 - Faction scale = 0.5 (was 0.704): a simple middle value. The order was the same for every value from 0 to 1.
 - In a faction's record a solo win counts 1 and an alliance win counts 1/2. Before, both allies' factions got a full win, so average factions looked strong.
@@ -26,7 +26,7 @@
 - A player is ranked after one game.
 - Elo carries on between leagues and never resets. League points are separate.
 
-## Open, for about 30 games
+## Open, for after game 24
 - **Fitting:** refitting before each of games 8-14 predicted worse than the chosen settings, so there are too few games to fit yet. The old settings were fitted to earlier standings, not to game results. Any new fit should use game results and be tested on games it has not seen. With few games, prefer simple values.
 
 ## Known limits

@@ -2,6 +2,17 @@
 
 What changed in the ratings and why, newest first.
 
+## 2026-12-29, after game 8
+
+**Bigger steps.** No new game was played. Each game now counts twice as much as before (K is 64, was 32), because we play few games and the ratings barely moved. All 8 games were recalculated from the start, so the gaps between players are about twice as wide. The order is the same. That is not a sign that anyone played better or worse.
+
+| Player | Before | After | Change | Place |
+|---|---|---|---|---|
+| Stef | 1017 | 1034 | +17 | 1 |
+| Konrad | 1017 | 1031 | +14 | 2 |
+| Jura | 1016 | 1030 | +14 | 3 |
+| Dominik | 950 | 904 | -46 | 4 |
+
 ## 2026-12-28, after game 8
 
 **New Elo rules.** No new game was played. All 8 games were recalculated from the start with the new rules, so every rating changed. Ratings are now closer together, mainly because each game moves them less. That is not a sign that anyone played better or worse. Stef, Konrad and Jura have each won 5 of 8 games and are within half a point of each other, so their places are effectively a tie.

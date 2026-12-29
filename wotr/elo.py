@@ -13,7 +13,7 @@ from check import TEAMS, players_of, read
 WOTR = Path(__file__).parent
 BASE = 1000
 TRUST_GAMES = 6
-K = 32
+K = 64
 INDIVIDUAL_BONUS = 0.25
 
 
