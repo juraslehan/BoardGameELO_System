@@ -64,9 +64,10 @@ Everyone else has 0.
 - [ ] **4. Final faction picks.** With secret picks, two players can choose the same faction. Recommendation: secret ranked lists, resolved in table order. Also decide whether the leader should get the advantage of first pick.
 - [ ] **5. Tie-breaks.** On equal LP, most wins usually favours alliance wins, so solo wins rarely matter. Criteria 4-7 fail if a tied player missed the final. Recommendation: solo wins first, then the result in the final.
 - [ ] **6. Mulligan.** With 6 players all 12 factions are dealt, so the only spare ones are those the others reject. Recommendation: do it after everyone else has picked.
+- [ ] **7. Participation points.** League 1 gave points for taking part; the suggestion above does not. Decide whether to keep them. Decide together with questions 2 and 4.
 
 ### Questions for Jura
-1. What were the league 1 rules, including the win variety bonus, and what annoyed people about them?
+1. What were the league 1 rules: how many participation points and win points, how did the win variety bonus work, and what annoyed people about them?
 2. Should attendance matter? Totals reward showing up. Recommendation: keep totals, perhaps with a minimum number of games to win the league. Who is expected to play regularly?
 3. How long did the 12 games take, and is that why the season might be shorter?
 4. Should losers ever score, for example 1 LP for being close? Balog played 8 league games and would have 0 LP under any wins-only system.
