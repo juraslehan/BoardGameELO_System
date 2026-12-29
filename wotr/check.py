@@ -11,7 +11,7 @@ FLAGS = ("exp_kings", "exp_warriors", "exp_erebor", "exp_lords", "is_league_game
 
 def read():
     """Return the games as dictionaries."""
-    with open(DATA / "games.csv", newline="") as f:
+    with open(DATA / "games.csv", newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -34,6 +34,9 @@ def find_problems(games):
             "victory_condition does not fit the winning team": g["victory_condition"] in VICTORIES.get(winner, ()),
             "individual_win must be a player of the winning team":
                 winner in TEAMS and g["individual_win"] in players_of(g, winner),
+            "shadow_vp, corruption and free_vp must be numbers, or empty if unknown":
+                all(g[c] == "" or g[c].isdigit() for c in ("shadow_vp", "corruption", "free_vp")),
+            "mordor_step must be 0-5 or none, or empty if unknown": g["mordor_step"] in ("", "none", *"012345"),
             "expansions and is_league_game must be 0 or 1": all(g[f] in ("0", "1") for f in FLAGS),
         }
         problems += [f"game {g['game_order']}: {text}" for text, ok in checks.items() if not ok]

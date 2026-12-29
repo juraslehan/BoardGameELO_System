@@ -6,7 +6,7 @@ description: Record a finished War of the Ring board game in this repo and updat
 # Record a War of the Ring game
 
 ## 1. Collect the details
-**Game 9 reminder:** remind Jura that the closeness columns still have to be added (point 5 of the Elo review in `PROGRESS.md`). Ask for the four numbers, add the columns with this game, then replace this reminder with the four numbers in the list below.
+Run `git pull` first, because games can also be added from the phone.
 
 Take what Jura already said and ask for everything missing in one message. Never guess.
 - Who played Sauron, Saruman, Gondor and Rohan
@@ -14,6 +14,7 @@ Take what Jura already said and ask for everything missing in one message. Never
 - Who got the individual win
 - Which expansions were used: Kings, Warriors, Erebor, Lords, or none
 - League game or not
+- How close it was at the end: Shadow victory points, corruption, Free Peoples victory points and the Mordor step (0 to 5, `none` if never on the Mordor Track)
 - Whether they discovered a rule they had missed before. If so, `rule_understanding_lvl` is one higher than in the last game, otherwise the same
 
 Match names to the players already in `wotr/data/games.csv`. If a name is new, ask whether it is a new player or another spelling. The repo is public, so use the short name only.

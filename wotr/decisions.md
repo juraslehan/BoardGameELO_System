@@ -20,6 +20,7 @@ Reviewed one rule at a time in step 6. `elo.py` uses the agreed rules.
 - Sides: winning with the side that usually wins gains less, losing with it costs more. Test after game 24.
 - Expansions: they change each side's chances. Test after game 24.
 - `rule_understanding_lvl` is recorded but not used. It goes up by one each time the group discovers a rule it had missed before.
+- `shadow_vp`, `corruption`, `free_vp` and `mordor_step` show how close a game was. Recorded from game 9 but not used.
 
 ## Notes
 - The settings were chosen, not fitted. 8 games are too few to fit anything.

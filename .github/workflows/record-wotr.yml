@@ -1,0 +1,86 @@
+name: Add War of the Ring result
+
+on:
+  workflow_dispatch:
+    inputs:
+      sauron:
+        description: "Sauron"
+        type: choice
+        options: ["-", "Dominik", "Jura", "Konrad", "Stef", "Other"]
+      saruman:
+        description: "Saruman"
+        type: choice
+        options: ["-", "Dominik", "Jura", "Konrad", "Stef", "Other"]
+      gondor:
+        description: "Gondor"
+        type: choice
+        options: ["-", "Dominik", "Jura", "Konrad", "Stef", "Other"]
+      rohan:
+        description: "Rohan"
+        type: choice
+        options: ["-", "Dominik", "Jura", "Konrad", "Stef", "Other"]
+      victory:
+        description: "Who won and how"
+        type: choice
+        options: ["-", "Shadow: military", "Shadow: corruption", "Free Peoples: ring", "Free Peoples: military"]
+      individual_win:
+        description: "Individual win"
+        type: choice
+        options: ["-", "Sauron", "Saruman", "Gondor", "Rohan"]
+      kings:
+        description: "Kings expansion"
+        type: boolean
+      warriors:
+        description: "Warriors expansion"
+        type: boolean
+      erebor:
+        description: "Erebor expansion"
+        type: boolean
+      lords:
+        description: "Lords expansion"
+        type: boolean
+      shadow_vp:
+        description: "Shadow victory points"
+        type: string
+        required: true
+      corruption:
+        description: "Corruption"
+        type: string
+        required: true
+      free_vp:
+        description: "Free Peoples victory points"
+        type: string
+        required: true
+      mordor_step:
+        description: "Mordor step, none if never on the Mordor Track"
+        type: choice
+        options: ["-", "none", "0", "1", "2", "3", "4", "5"]
+      new_rule:
+        description: "We discovered a rule we had missed before"
+        type: boolean
+      league:
+        description: "League game"
+        type: boolean
+      other_name:
+        description: "Name of the player set to Other"
+        type: string
+      note:
+        description: "Extra text for the update log (optional)"
+        type: string
+      test_only:
+        description: "Only test, save nothing"
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  save:
+    uses: ./.github/workflows/save-result.yml
+    with:
+      game: wotr
+      title: War of the Ring
+      form: ${{ toJSON(inputs) }}
+      test_only: ${{ inputs.test_only }}

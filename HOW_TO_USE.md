@@ -15,6 +15,18 @@ You need Python and git. The scripts need no extra packages. Run all commands fr
 
 Do not edit `standings.md`, `history.md`, `updates.md` or `stats.md` by hand. The scripts write them.
 
+## Add a game from the phone
+Only Jura can do this, signed in to GitHub in the phone browser.
+
+1. On the [website](https://juraslehan.github.io/BoardGameELO_System/), open the game, then the Games tab, and tap "Add result" at the top.
+2. Tap "Run workflow", fill in the form and tap the green button. Tick "Only test, save nothing" to see the new ratings without saving them.
+3. Open the new run at the top of the list. It shows the new ratings, or what was wrong. If something was wrong, nothing was saved.
+
+The website updates a few minutes after a saved game. Before working on the computer again, run `git pull`.
+
+- **New player:** choose "Other" and type the name. This works for one new player per game. Later, add the name to the player lists in `.github/workflows/record-dune.yml` or `record-wotr.yml`.
+- **Mistake in a saved game:** correct it on the computer, see "Fix a mistake in an old game".
+
 ## Add a Dune game
 1. Get the latest version: `git pull`
 2. Add one row to the end of `dune/data/games.csv`:
@@ -66,6 +78,8 @@ results.csv    15,Stef,Atreides,1
    | `individual_win` | the player who got the individual win, always from the winning team |
    | `rule_understanding_lvl` | how well the group understood the rules: the same as the last game, or one higher if you discovered a rule you had missed before. Recorded but not used |
    | `is_league_game` | 1 for a league game, otherwise 0 |
+   | `shadow_vp`, `corruption`, `free_vp` | Shadow victory points, corruption and Free Peoples victory points at the end. Empty if unknown |
+   | `mordor_step` | the step on the Mordor Track at the end, 0 to 5, or `none` if never on it. Empty if unknown |
 
    Spell player names exactly as before, because a different spelling becomes a new player.
 3. Check the data: `py wotr/check.py`. Fix anything it reports until it says OK.
@@ -83,7 +97,7 @@ results.csv    15,Stef,Atreides,1
 Example, game 8: the Free Peoples won with the ring, using Kings and Lords, and Dominik got the individual win as Gondor:
 
 ```
-8,Free,ring,1,0,0,1,Konrad,Jura,Dominik,Stef,Dominik,2,0
+8,Free,ring,1,0,0,1,Konrad,Jura,Dominik,Stef,Dominik,2,0,,,,
 ```
 
 ## Predict a planned game
@@ -105,7 +119,7 @@ The main settings are at the top of `dune/elo.py` and `wotr/elo.py`. Agree the c
 1. In `wotr/data/games.csv`, add a column such as `exp_newname` next to the other expansions, with 0 for every old game.
 2. Add the column to `FLAGS` in `wotr/check.py` and the name to `EXPANSIONS` in `wotr/stats.py`.
 3. If it adds a new way to win, add it to `VICTORIES` in `wotr/check.py`. The victory rarity rule in `wotr/elo.py` assumes two ways per team, so agree how to change it first.
-4. Add it to the table in this guide, the example row, and the `record-wotr-game` and `rules-question` skills. Put its rules in `rules_full/wotr/`.
+4. Add it to the form in `.github/workflows/record-wotr.yml`, `EXPANSIONS` in `site/add_result.py`, the table in this guide, the example row, and the `record-wotr-game` and `rules-question` skills. Put its rules in `rules_full/wotr/`.
 5. Run `py wotr/check.py` and `py wotr/stats.py`. The ratings should not change.
 
 ## Add a new board game

@@ -1,0 +1,98 @@
+name: Add Dune result
+
+on:
+  workflow_dispatch:
+    inputs:
+      player_1:
+        description: "Player 1"
+        type: choice
+        options: ["-", "Ari", "Balog", "Dominik", "Filip", "Guza", "Jura", "Konrad", "Martin", "Oleksi", "Severinac", "Stef", "Other"]
+      faction_1:
+        description: "Faction 1"
+        type: choice
+        options: ["-", "Atreides", "Bene Gesserit", "CHOAM", "Ecaz", "Emperor", "Fremen", "Harkonnen", "Ixian", "Moritani", "Richese", "Spacing Guild", "Tleilaxu"]
+      player_2:
+        description: "Player 2"
+        type: choice
+        options: ["-", "Ari", "Balog", "Dominik", "Filip", "Guza", "Jura", "Konrad", "Martin", "Oleksi", "Severinac", "Stef", "Other"]
+      faction_2:
+        description: "Faction 2"
+        type: choice
+        options: ["-", "Atreides", "Bene Gesserit", "CHOAM", "Ecaz", "Emperor", "Fremen", "Harkonnen", "Ixian", "Moritani", "Richese", "Spacing Guild", "Tleilaxu"]
+      player_3:
+        description: "Player 3"
+        type: choice
+        options: ["-", "Ari", "Balog", "Dominik", "Filip", "Guza", "Jura", "Konrad", "Martin", "Oleksi", "Severinac", "Stef", "Other"]
+      faction_3:
+        description: "Faction 3"
+        type: choice
+        options: ["-", "Atreides", "Bene Gesserit", "CHOAM", "Ecaz", "Emperor", "Fremen", "Harkonnen", "Ixian", "Moritani", "Richese", "Spacing Guild", "Tleilaxu"]
+      player_4:
+        description: "Player 4"
+        type: choice
+        options: ["-", "Ari", "Balog", "Dominik", "Filip", "Guza", "Jura", "Konrad", "Martin", "Oleksi", "Severinac", "Stef", "Other"]
+      faction_4:
+        description: "Faction 4"
+        type: choice
+        options: ["-", "Atreides", "Bene Gesserit", "CHOAM", "Ecaz", "Emperor", "Fremen", "Harkonnen", "Ixian", "Moritani", "Richese", "Spacing Guild", "Tleilaxu"]
+      player_5:
+        description: "Player 5"
+        type: choice
+        options: ["-", "Ari", "Balog", "Dominik", "Filip", "Guza", "Jura", "Konrad", "Martin", "Oleksi", "Severinac", "Stef", "Other"]
+      faction_5:
+        description: "Faction 5"
+        type: choice
+        options: ["-", "Atreides", "Bene Gesserit", "CHOAM", "Ecaz", "Emperor", "Fremen", "Harkonnen", "Ixian", "Moritani", "Richese", "Spacing Guild", "Tleilaxu"]
+      player_6:
+        description: "Player 6"
+        type: choice
+        options: ["-", "Ari", "Balog", "Dominik", "Filip", "Guza", "Jura", "Konrad", "Martin", "Oleksi", "Severinac", "Stef", "Other"]
+      faction_6:
+        description: "Faction 6"
+        type: choice
+        options: ["-", "Atreides", "Bene Gesserit", "CHOAM", "Ecaz", "Emperor", "Fremen", "Harkonnen", "Ixian", "Moritani", "Richese", "Spacing Guild", "Tleilaxu"]
+      winner_1:
+        description: "Winner"
+        type: choice
+        options: ["-", "Tie", "Ari", "Balog", "Dominik", "Filip", "Guza", "Jura", "Konrad", "Martin", "Oleksi", "Severinac", "Stef", "Other"]
+      winner_2:
+        description: "Second winner, only for an alliance"
+        type: choice
+        options: ["-", "Ari", "Balog", "Dominik", "Filip", "Guza", "Jura", "Konrad", "Martin", "Oleksi", "Severinac", "Stef", "Other"]
+      win_type:
+        description: "How it was won, - for a tie"
+        type: choice
+        options: ["-", "strongholds", "guild", "fremen", "prediction"]
+      end_round:
+        description: "Last round"
+        type: choice
+        options: ["-", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+      time_limit:
+        description: "Stopped by the time limit"
+        type: boolean
+      league:
+        description: "League number, empty for a non-league game"
+        type: string
+      other_name:
+        description: "Name of the player set to Other"
+        type: string
+      note:
+        description: "Extra text for the update log (optional)"
+        type: string
+      test_only:
+        description: "Only test, save nothing"
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  save:
+    uses: ./.github/workflows/save-result.yml
+    with:
+      game: dune
+      title: Dune
+      form: ${{ toJSON(inputs) }}
+      test_only: ${{ inputs.test_only }}

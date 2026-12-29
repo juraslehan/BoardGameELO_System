@@ -6,6 +6,8 @@ description: Record a finished Dune board game in this repo and update the Elo s
 # Record a Dune game
 
 ## 1. Collect the details
+Run `git pull` first, because games can also be added from the phone.
+
 Take what Jura already said and ask for everything missing in one message. Never guess.
 - League game or not, and the league number
 - Every player and their faction

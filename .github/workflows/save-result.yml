@@ -1,0 +1,38 @@
+name: Save result
+
+on:
+  workflow_call:
+    inputs:
+      game: {type: string, required: true}
+      title: {type: string, required: true}
+      form: {type: string, required: true}
+      test_only: {type: boolean, required: true}
+
+concurrency: save-result
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GAME: ${{ inputs.game }}
+      TITLE: ${{ inputs.title }}
+      INPUTS: ${{ inputs.form }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: python3 site/add_result.py "$GAME"
+      - if: ${{ !inputs.test_only }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$GAME"
+          git commit -m "Add $TITLE game $(tail -n 1 "$GAME/data/games.csv" | cut -d, -f1)"
+          git push
+  publish:
+    needs: save
+    if: ${{ !inputs.test_only }}
+    uses: ./.github/workflows/website.yml

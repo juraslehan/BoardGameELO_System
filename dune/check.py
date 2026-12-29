@@ -14,7 +14,7 @@ FACTIONS = {
 
 def read(name):
     """Return the rows of a data file as dictionaries."""
-    with open(DATA / name, newline="") as f:
+    with open(DATA / name, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 

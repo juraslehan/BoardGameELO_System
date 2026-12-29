@@ -41,7 +41,7 @@ summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 select, button { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-width: 0; }
 button { width: 100%; }
 button.main { background: var(--accent); color: var(--bg); font-weight: 600; }
-button:disabled { opacity: .55; }
+.add { display: block; margin-bottom: 14px; text-align: center; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
 .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; align-items: center; }
 .bar { height: 10px; border-radius: 0 4px 4px 0; background: var(--mark); }
 svg { display: block; width: 100%; }
@@ -89,7 +89,7 @@ function table(headers, rows, numeric, classes = []) {
 }
 
 function markdown(text) {
-  return text.trim().split(/\n\s*\n/).slice(1).map(block => {
+  return text.replace(/</g, "&lt;").trim().split(/\n\s*\n/).slice(1).map(block => {
     if (block.startsWith("## ")) return `<h3>${block.slice(3)}</h3>`;
     if (!block.startsWith("|")) return `<p>${block.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`;
     const [head, , ...rows] = block.split("\n").map(line => line.split("|").slice(1, -1).map(c => c.trim()));
@@ -153,8 +153,8 @@ function rankings(key) {
 }
 
 function games(key) {
-  page.innerHTML = [...DATA[key].games].reverse().map(g => gameCard(key, g)).join("") +
-    `<button disabled>Add result (coming soon)</button>`;
+  page.innerHTML = `<a class="add" href="https://github.com/juraslehan/BoardGameELO_System/actions/workflows/record-${key}.yml">Add result (only Jura)</a>` +
+    [...DATA[key].games].reverse().map(g => gameCard(key, g)).join("");
 }
 
 function statistics(key) {

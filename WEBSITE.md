@@ -2,7 +2,7 @@
 
 A public website for Dune and War of the Ring that works on any phone. Everyone sees the results; only Jura enters them.
 
-**Now:** the first version of the page is built and works on the computer. Jura likes it. **Next:** publish it (point 8): Jura sets Settings > Pages > Source to "GitHub Actions" once, then push.
+**Now:** the website is live at https://juraslehan.github.io/BoardGameELO_System/ and updates after every push. The forms for entering results are built and tested on the computer, not yet on GitHub. **Next:** push them, then Jura tries both forms with "Only test, save nothing" (point 16) and the page on the phone (point 9).
 
 To see it, run `py site/build.py` and open `site/dist/index.html`. The page is `site/page.html`; `site/build.py` puts the data into it. Predictions need an internet connection.
 
@@ -16,7 +16,7 @@ To see it, run `py site/build.py` and open `site/dist/index.html`. The page is `
 ## Step 1: the page
 To discuss:
 - [x] **1. Content.** Decided: current rankings first, then the last game with its Elo changes, Elo over time, statistics, all games, and a short fixed text on how the Elo works.
-- [x] **2. Layout.** Decided: a Dune / War of the Ring switch at the top, with tabs Rankings, Games, Statistics and Predict. An "Add result" button at the bottom of the Games tab opens the GitHub form.
+- [x] **2. Layout.** Decided: a Dune / War of the Ring switch at the top, with tabs Rankings, Games, Statistics and Predict. An "Add result" button at the top of the Games tab opens the GitHub form.
 - [x] **3. Look.** Decided: simple, with dark mode, sand/orange for Dune and dark green/gold for War of the Ring. One Elo chart per game.
 - [x] **4. Player pages.** Decided: tapping a player shows their Elo chart, games, and results by faction or role.
 - [x] **5. Predictions.** Decided: included, running the existing `predict.py` in the browser, with a note that they are no better than equal odds so far.
@@ -24,21 +24,21 @@ To discuss:
 
 To build:
 - [x] **7.** Build the page from the data and scripts.
-- [ ] **8.** Publish it with GitHub Pages and update it after every push.
+- [x] **8.** Publish it with GitHub Pages and update it after every push.
 - [ ] **9.** Test it on a phone and share the link with the players.
 
 ## Step 2: entering results
 To discuss:
-- [ ] **10. Form fields.** One form per game. Check that the "Run workflow" form allows enough fields for Dune. Dune has a varying number of players; War of the Ring always has the same four roles, and from game 9 also the closeness fields (`PROGRESS.md`, Elo review point 5).
-- [ ] **11. New players.** How to add a name that is not in the list without creating misspelled duplicates.
-- [ ] **12. Mistakes.** Whether to correct a game from the phone or only on the computer.
-- [ ] **13. Update reason.** Whether Jura types the reason for `updates.md` or it is written automatically.
+- [x] **10. Form fields.** Decided: one form per game. GitHub allows 25 fields; Dune uses 21, for up to 6 players, and War of the Ring 19, including the closeness fields.
+- [x] **11. New players.** Decided: choose "Other" and type the name. One new player per game.
+- [x] **12. Mistakes.** Decided: corrected only on the computer.
+- [x] **13. Update reason.** Decided: written automatically, with an optional extra text.
 
 To build:
-- [ ] **14.** The two forms, opened by the "Add result" button (switched off until then), usable only by Jura.
-- [ ] **15.** The automatic steps after submitting: check the data, save the game, update the Elo and statistics, and refresh the page. If the check fails, save nothing and show the reason.
-- [ ] **16.** Test with a wrong entry and a correct one, without leaving test games in the data.
-- [ ] **17.** Add phone entry to `HOW_TO_USE.md`, including `git pull` before working on the computer.
+- [x] **14.** The two forms, opened by the "Add result" button and usable only by Jura.
+- [x] **15.** The automatic steps after submitting: check the data, save the game, update the Elo and statistics, and refresh the page. If the check fails, save nothing and show the reason.
+- [ ] **16.** Test both forms on GitHub with a wrong entry and a correct one, using "Only test, save nothing".
+- [x] **17.** Add phone entry to `HOW_TO_USE.md`, including `git pull` before working on the computer.
 
 ## Later
 - League standings and awards for Dune, when league 2 starts.
