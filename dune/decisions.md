@@ -7,7 +7,7 @@
 - Losing to an alliance costs 2/3 of losing to a solo win, before the no-gain step below. After that step it costs about as much as losing to a solo win.
 - A tie changes nothing: no ratings, and no player or faction records.
 - How a game was won is recorded in `win_type` since 29 December 2026, but it does not affect the Elo.
-- A 6-player game counts 6/5 of a 5-player game, for wins and losses.
+- A 6-player game is the standard and counts in full; a 5-player game counts 5/6 of it, for wins and losses. Since 29 December 2026; before, the 5-player game was the standard and a 6-player game counted 6/5. The ratio is the same, but every rating change is about a sixth smaller.
 - Time-limit games: gains and losses x `end_round / 10`, with no speed bonus.
 - Other games: an earlier finish means a bigger gain and a bigger loss.
 - No table-strength bonus. The expected result already covers it.

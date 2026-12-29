@@ -4,6 +4,24 @@ What changed in the ratings and why, newest first.
 
 ## 2026-12-29, after game 14
 
+**A 6-player game is now the standard.** No new game was played. A 6-player game now counts in full and a 5-player game counts 5/6 of it. Before, the 5-player game was the standard and a 6-player game counted 6/5, so the balance between games is the same. All rating changes are about a sixth smaller, and all games were recalculated from the start, so ratings move a little closer to 1000.
+
+| Player | Before | After | Change | Place |
+|---|---|---|---|---|
+| Stef | 1051 | 1043 | -8 | 1 |
+| Konrad | 1027 | 1023 | -4 | 2 |
+| Guza | 1019 | 1016 | -3 | 3 |
+| Dominik | 1012 | 1010 | -2 | 4 |
+| Ari | 1010 | 1009 | -1 | 5 |
+| Jura | 1001 | 1001 | +0 | 6 |
+| Filip | 996 | 997 | +1 | 7 |
+| Martin | 993 | 994 | +1 | 8 |
+| Severinac | 982 | 985 | +3 | 9 |
+| Oleksi | 975 | 979 | +4 | 10 |
+| Balog | 933 | 944 | +11 | 11 |
+
+## 2026-12-29, after game 14
+
 **Allies with few games.** No new game was played. When two allies win together, the one with the higher rating still gains a bit more. That difference is now smaller when the ratings come from only a few games, because they are less certain. All games were recalculated from the start. Ratings move by 2 points at most and the order is the same.
 
 | Player | Before | After | Change | Place |

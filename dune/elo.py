@@ -59,7 +59,7 @@ def replay(k, speed_bonus, faction_scale, partner_scale):
             speed = end_round / 10
         else:
             speed = 1 + speed_bonus * (10 - end_round) / 10
-        stake = k * weight * n / 5 * speed
+        stake = k * weight * n / 6 * speed
         winners = [r["player"] for r in rows if r["won"] == "1"]
         change = {}
         for p in expected:

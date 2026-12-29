@@ -4,14 +4,14 @@ After game 14. See `updates.md` for what changed and why, and `history.md` for e
 
 | # | Player | Elo |
 |---|---|---|
-| 1 | Stef | 1051 |
-| 2 | Konrad | 1027 |
-| 3 | Guza | 1019 |
-| 4 | Dominik | 1012 |
-| 5 | Ari | 1010 |
+| 1 | Stef | 1043 |
+| 2 | Konrad | 1023 |
+| 3 | Guza | 1016 |
+| 4 | Dominik | 1010 |
+| 5 | Ari | 1009 |
 | 6 | Jura | 1001 |
-| 7 | Filip | 996 |
-| 8 | Martin | 993 |
-| 9 | Severinac | 982 |
-| 10 | Oleksi | 975 |
-| 11 | Balog | 933 |
+| 7 | Filip | 997 |
+| 8 | Martin | 994 |
+| 9 | Severinac | 985 |
+| 10 | Oleksi | 979 |
+| 11 | Balog | 944 |
