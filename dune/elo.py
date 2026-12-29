@@ -72,6 +72,9 @@ def replay(k, speed_bonus, faction_scale, partner_scale):
             else:
                 change[p] = stake * (1 - expected[p])
 
+        surplus = sum(change.values()) / n
+        change = {p: c - surplus for p, c in change.items()}
+
         for r in rows:
             player, faction = r["player"], r["faction"]
             rating[player] += change[player]

@@ -2,6 +2,24 @@
 
 What changed in the ratings and why, newest first.
 
+## 2026-12-29, after game 14
+
+**No points out of nowhere.** No new game was played. Until now an alliance win gave the winners more points than the losers lost, so ratings slowly rose just from playing. Now the points in every game add up to zero: any extra is taken back equally from everyone who played. All games were recalculated from the start. Most ratings drop a little and the average is 1000 again, so a drop does not mean anyone played worse. Losing to an alliance now costs about as much as losing to a solo win.
+
+| Player | Before | After | Change | Place |
+|---|---|---|---|---|
+| Stef | 1078 | 1053 | -25 | 1 |
+| Konrad | 1047 | 1026 | -21 | 2 |
+| Guza | 1032 | 1018 | -14 | 3 |
+| Dominik | 1021 | 1012 | -9 | 6 → 4 |
+| Ari | 1031 | 1010 | -21 | 4 → 5 |
+| Jura | 1025 | 1001 | -24 | 5 → 6 |
+| Filip | 998 | 996 | -2 | 7 |
+| Martin | 996 | 993 | -3 | 8 |
+| Severinac | 986 | 982 | -4 | 9 |
+| Oleksi | 980 | 975 | -5 | 10 |
+| Balog | 951 | 933 | -18 | 11 |
+
 ## 2026-12-28, after game 14
 
 **New Elo rules.** No new game was played. All games were recalculated from the start with the new rules, so every rating changed. Ratings are now closer together, mainly because each game moves them less. That is not a sign that anyone played worse.

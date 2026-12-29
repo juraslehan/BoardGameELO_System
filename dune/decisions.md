@@ -4,7 +4,7 @@
 - Everyone starts at 1000. Games are replayed in `game_order`.
 - A non-league game counts half of a league game.
 - A solo win is worth as much as both allies' wins combined, so each ally gets 1/2.
-- Losing to an alliance costs 2/3 of losing to a solo win.
+- Losing to an alliance costs 2/3 of losing to a solo win, before the no-gain step below. After that step it costs about as much as losing to a solo win.
 - A tie changes nothing: no ratings, and no player or faction records.
 - A 6-player game counts 6/5 of a 5-player game, for wins and losses.
 - Time-limit games: gains and losses x `end_round / 10`, with no speed bonus.
@@ -15,7 +15,7 @@
 - Player and faction records gain trust gradually: weight = games / (games + 6).
 - Fix the faction smoothing: `(Fn + n)` instead of `(Fn + n / 2)`. The old version rated a faction with one loss above average.
 - Remove the final multipliers (gains x0.728, losses x1.116). They only made the rebuilt script match earlier standings.
-- Playing often may slowly raise a rating. This is accepted and encouraged.
+- No gain (29 December 2026): the points in each game add up to zero, so the average rating stays 1000. Any surplus is taken back equally from everyone who played. Before, alliance league games created about 13-20 points each, +145 in total, so ratings rose with games played. The Elo should show skill only, so this replaces the earlier decision that playing often may slowly raise a rating. A bonus of 3 points per player in solo games was considered and rejected. Taking part can be rewarded in the league points instead.
 - K = 32 (was 64). Values 16-96 gave nearly the same order and none clearly predicted better than equal odds, so 32 was chosen to keep a visible spread without one game dominating. Confirmed on 29 December 2026: a higher K keeps the order and predicts slightly worse. Review after game 24.
 - Speed bonus = 0.5 (was 0.796): each round earlier than round 10 adds 5% to gains and losses. Prediction differences were too small to decide it; 0.5 rewards fast wins and is easy to explain.
 - Faction scale = 0.5 (was 0.704): a simple middle value. The order was the same for every value from 0 to 1.

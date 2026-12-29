@@ -1,28 +1,24 @@
 # Progress
 
-**Now:** all steps finished. Dune is complete up to game 14, War of the Ring up to game 8. **Next:** discuss the new Dune league rules (`dune/league_rules_draft.md`, review notes at the end), go through the Elo review below with Jura, continuing with alliance points in Dune (point 2), and record new games.
+**Now:** all steps finished. Dune is complete up to game 14, War of the Ring up to game 8. **Next:** discuss the new Dune league rules (`dune/league_rules_draft.md`, review notes at the end), go through the Elo review below with Jura, continuing with the partner effect in Dune (point 3), and record new games.
 
 After game 24 in each game, review the Elo settings: K in both, the open points in `dune/decisions.md`, and the side and expansion effects in War of the Ring.
 
 Still to add: the official Fate of Erebor rules sheet from the game box, typed up from photos into `rules_full/wotr/`. Then update the `rules-question` skill, which uses an unofficial summary for now.
 
 ## Elo review todos (28 December 2026)
-Point 1 is decided, the rest are open. When Jura continues, present them one at a time in plain words, with the recommendation, and wait for a decision on each before editing anything.
+Points 1 and 2 are decided, the rest are open. When Jura continues, present them one at a time in plain words, with the recommendation, and wait for a decision on each before editing anything.
 
 The review found the calculations in both games correct. It covered Dune up to game 14 and War of the Ring up to game 8, so refresh the numbers if there are newer games.
 
 - [x] **1. Both games: make the Elo work with few games.** Decided 29 December 2026: Dune keeps K = 32, War of the Ring goes from 32 to 64. Both games are reviewed after game 24, which may be a year or more away, so do not wait for that to settle open questions.
-- [ ] **2. Dune: alliance games create points.** Solo games cancel out, but each alliance league game adds about 13-20 points in total, +145 so far over 10 alliance wins. Jura is at 1025 with a 23% win rate, and new players start further behind over time. A slow rise was accepted in `decisions.md`, but its size was not known then.
-  - Proposed: after each game, subtract the surplus equally from everyone who played.
-  - Tested result: Stef 1053, Konrad 1026, Guza 1018, Dominik 1012, Ari 1010, Jura 1001, Filip 996, Martin 993, Severinac 982, Oleksi 975, Balog 933. Dominik moves from 6th to 4th. Prediction error is about the same (1.745, now 1.742).
-  - Catch: losing to an alliance would cost about as much as losing to a solo win, which mostly undoes the agreed 2/3 rule.
-  - Recommendation: do it, if Jura accepts the catch.
+- [x] **2. Dune: alliance games created points.** Decided 29 December 2026: no gain. The points in each game now add up to zero. War of the Ring is left as it is, because its total has moved by only 1 point in 8 games.
 - [ ] **3. Dune: partner effect.** It uses full ratings, while expected results and the War of the Ring partner effect use trust-adjusted ones. Matching them moves nobody by more than about 2 points now. Recommendation: do it, for consistency.
 - [ ] **4. Dune: record how each game was won.** Strongholds, Guild special, Fremen special, Bene Gesserit prediction or time limit. Game 14 (round 10, alliance with the Guild) could be strongholds or the Guild special. Recommendation: add the column, but do not use it in the Elo yet. Ask Jura about past games; leave unknown ones blank.
 - [ ] **5. War of the Ring: record how close each game was.** Final turn, victory points captured and corruption. Recommendation: add the columns, not used in the Elo. Ask Jura about past games; leave unknown ones blank.
 - [ ] **6. War of the Ring: Free Peoples individual win, after game 24.** The rulebook gives it to whoever lost fewer victory points, which partly depends on whom the Shadow attacks. Rohan has 4 of the 5. The rarity rule already softens this. Recommendation: consider a smaller Free bonus then, no change now.
 
-Recommended to leave alone for now: speed bonus, faction scale, and the side and expansion effects. The Dune Elo does not yet predict better than equal odds (1.742 against 1.740, lower is better), so there is nothing to tune against.
+Recommended to leave alone for now: speed bonus, faction scale, and the side and expansion effects. The Dune Elo does not yet predict better than equal odds (1.745 against 1.740, lower is better), so there is nothing to tune against.
 
 ## Order of work
 - [x] **1. Foundation:** repo, split Dune data, data check, notes, War of the Ring folder
