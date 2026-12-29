@@ -1,13 +1,13 @@
 # Progress
 
-**Now:** all steps finished. Dune is complete up to game 14, War of the Ring up to game 8. **Next:** discuss the new Dune league rules (`dune/league_rules_draft.md`, review notes at the end), go through the Elo review below with Jura, continuing with recording how close each War of the Ring game was (point 5), and record new games.
+**Now:** all steps finished. Dune is complete up to game 14, War of the Ring up to game 8. **Next:** discuss the new Dune league rules (`dune/league_rules_draft.md`, review notes at the end) and record new games.
 
 After game 24 in each game, review the Elo settings: K in both, the open points in `dune/decisions.md`, and the side and expansion effects in War of the Ring.
 
 Still to add: the official Fate of Erebor rules sheet from the game box, typed up from photos into `rules_full/wotr/`. Then update the `rules-question` skill, which uses an unofficial summary for now.
 
 ## Elo review todos (28 December 2026)
-Points 1 to 4 are decided, the rest are open. When Jura continues, present them one at a time in plain words, with the recommendation, and wait for a decision on each before editing anything.
+All points are decided; only adding the columns of point 5 remains, when game 9 is recorded.
 
 The review found the calculations in both games correct. It covered Dune up to game 14 and War of the Ring up to game 8, so refresh the numbers if there are newer games.
 
@@ -15,8 +15,8 @@ The review found the calculations in both games correct. It covered Dune up to g
 - [x] **2. Dune: alliance games created points.** Decided 29 December 2026: no gain. The points in each game now add up to zero. War of the Ring is left as it is, because its total has moved by only 1 point in 8 games.
 - [x] **3. Dune: partner effect.** Decided 29 December 2026: it now uses trust-adjusted ratings, like the expected results. The stronger ally still gains more.
 - [x] **4. Dune: record how each game was won.** Decided 29 December 2026: added as `win_type`, not used in the Elo. Games 4 and 14 were Guild special wins, game 7 a Fremen special win, game 3 stays a tie, and the rest were won by strongholds.
-- [ ] **5. War of the Ring: record how close each game was.** Final turn, victory points captured and corruption. Recommendation: add the columns, not used in the Elo. Ask Jura about past games; leave unknown ones blank.
-- [ ] **6. War of the Ring: Free Peoples individual win, after game 24.** The rulebook gives it to whoever lost fewer victory points, which partly depends on whom the Shadow attacks. Rohan has 4 of the 5. The rarity rule already softens this. Recommendation: consider a smaller Free bonus then, no change now.
+- [ ] **5. War of the Ring: record how close each game was.** Decided 29 December 2026: from game 9, record Shadow victory points, corruption, Free victory points and the Mordor step (0 to 5, `none` if never on the Mordor Track). Not used in the Elo. Games 1 to 8 are unknown and stay blank. The columns are not added yet: remind Jura and add them when game 9 is recorded.
+- [x] **6. War of the Ring: Free Peoples individual win.** Decided 29 December 2026: no change now. Rohan has 4 of the 5, which could be chance, and the rarity rule already softens it. After game 24, if Rohan still dominates, consider a smaller Free Peoples bonus, for example half.
 
 Recommended to leave alone for now: speed bonus, faction scale, and the side and expansion effects. The Dune Elo does not yet predict better than equal odds (1.745 against 1.740, lower is better), so there is nothing to tune against.
 

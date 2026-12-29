@@ -6,6 +6,8 @@ description: Record a finished War of the Ring board game in this repo and updat
 # Record a War of the Ring game
 
 ## 1. Collect the details
+**Game 9 reminder:** remind Jura that the closeness columns still have to be added (point 5 of the Elo review in `PROGRESS.md`). Ask for the four numbers, add the columns with this game, then replace this reminder with the four numbers in the list below.
+
 Take what Jura already said and ask for everything missing in one message. Never guess.
 - Who played Sauron, Saruman, Gondor and Rohan
 - Which team won, and how: military or corruption for Shadow, ring or military for the Free Peoples
