@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -110,7 +111,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(folder))
     import check
 
-    form = json.loads(os.environ["INPUTS"])
+    form = defaultdict(str, json.loads(os.environ["INPUTS"]))
     problems, files, reason = {"dune": dune, "wotr": wotr}[sys.argv[1]](form, check)
     if problems:
         report("## Nothing was saved\n\n" + "\n".join(f"- {p}" for p in problems))

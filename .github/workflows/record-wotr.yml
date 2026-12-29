@@ -30,15 +30,19 @@ on:
       kings:
         description: "Kings expansion"
         type: boolean
+        default: false
       warriors:
         description: "Warriors expansion"
         type: boolean
+        default: false
       erebor:
         description: "Erebor expansion"
         type: boolean
+        default: false
       lords:
         description: "Lords expansion"
         type: boolean
+        default: false
       shadow_vp:
         description: "Shadow victory points"
         type: string
@@ -58,9 +62,11 @@ on:
       new_rule:
         description: "We discovered a rule we had missed before"
         type: boolean
+        default: false
       league:
         description: "League game"
         type: boolean
+        default: false
       other_name:
         description: "Name of the player set to Other"
         type: string
@@ -70,6 +76,7 @@ on:
       test_only:
         description: "Only test, save nothing"
         type: boolean
+        default: false
 
 permissions:
   contents: write

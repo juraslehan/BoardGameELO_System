@@ -70,6 +70,7 @@ on:
       time_limit:
         description: "Stopped by the time limit"
         type: boolean
+        default: false
       league:
         description: "League number, empty for a non-league game"
         type: string
@@ -82,6 +83,7 @@ on:
       test_only:
         description: "Only test, save nothing"
         type: boolean
+        default: false
 
 permissions:
   contents: write
