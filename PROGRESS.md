@@ -5,7 +5,7 @@
 After game 24 in each game, review the Elo settings: K in both, the open points in `dune/decisions.md`, and the side and expansion effects in War of the Ring.
 
 ## Can be done now
-- [ ] **1. Website for phone access (in progress).** Current: the page is live and the forms for entering results are built; they are tested on GitHub next, `WEBSITE.md` point 16.
+- [ ] **1. Website for phone access (in progress).** Current: the page is live. The forms for entering results are on GitHub but not yet tested successfully; Jura will report in a new chat, see `WEBSITE.md` point 16.
 - [ ] **2. Fate of Erebor rules sheet.** Type up the official sheet from the game box into `rules_full/wotr/`, from photos Jura takes. Then update the `rules-question` skill, which uses an unofficial summary for now.
 
 ## Elo review todos (28 December 2026)

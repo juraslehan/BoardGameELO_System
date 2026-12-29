@@ -2,7 +2,7 @@
 
 A public website for Dune and War of the Ring that works on any phone. Everyone sees the results; only Jura enters them.
 
-**Now:** the website is live at https://juraslehan.github.io/BoardGameELO_System/ and updates after every push. The forms for entering results are built and tested on the computer, not yet on GitHub. **Next:** push them, then Jura tries both forms with "Only test, save nothing" (point 16) and the page on the phone (point 9).
+**Now:** the website is live at https://juraslehan.github.io/BoardGameELO_System/ and updates after every push. The forms for entering results are on GitHub but **not yet tested successfully**. **Next:** Jura tests both forms (point 16) and reports in a new chat, and tests the page on the phone (point 9).
 
 To see it, run `py site/build.py` and open `site/dist/index.html`. The page is `site/page.html`; `site/build.py` puts the data into it. Predictions need an internet connection.
 
@@ -37,7 +37,11 @@ To discuss:
 To build:
 - [x] **14.** The two forms, opened by the "Add result" button and usable only by Jura.
 - [x] **15.** The automatic steps after submitting: check the data, save the game, update the Elo and statistics, and refresh the page. If the check fails, save nothing and show the reason.
-- [ ] **16.** Test both forms on GitHub with a wrong entry and a correct one, using "Only test, save nothing".
+- [ ] **16.** Test both forms on GitHub with a wrong entry and a correct one, using "Only test, save nothing". **Not yet tested** (29 December 2026):
+  - The first Dune try failed because GitHub leaves out empty text fields. Fixed for both forms in commit c2ab056, but not tried again since.
+  - The War of the Ring form has not been tried at all.
+  - The Elo and statistics update has not run on GitHub yet. "Only test" covers it, but not the final save and site refresh. Check those with the next real game.
+  - If a run fails, ask Jura for the text of the red step, because the log needs a GitHub sign-in. Start a new run, not "Re-run", which uses the old version.
 - [x] **17.** Add phone entry to `HOW_TO_USE.md`, including `git pull` before working on the computer.
 
 ## Later
