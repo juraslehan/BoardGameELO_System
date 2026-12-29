@@ -6,6 +6,7 @@
 - A solo win is worth as much as both allies' wins combined, so each ally gets 1/2.
 - Losing to an alliance costs 2/3 of losing to a solo win, before the no-gain step below. After that step it costs about as much as losing to a solo win.
 - A tie changes nothing: no ratings, and no player or faction records.
+- How a game was won is recorded in `win_type` since 29 December 2026, but it does not affect the Elo.
 - A 6-player game counts 6/5 of a 5-player game, for wins and losses.
 - Time-limit games: gains and losses x `end_round / 10`, with no speed bonus.
 - Other games: an earlier finish means a bigger gain and a bigger loss.

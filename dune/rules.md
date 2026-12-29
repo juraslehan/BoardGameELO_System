@@ -11,4 +11,4 @@ Short summary. For anything else, search `rules_full/dune/` (local only).
 
 ## House rules
 - Each player is dealt 2 random factions and picks 1.
-- Some games end early on a time limit (`is_time_limit`).
+- Some games end early on a time limit (`is_time_limit`). The Fremen and Guild special wins then apply as after the last round. This was not yet enforced in game 3, so that game stays a tie, although the Guild would have won it.

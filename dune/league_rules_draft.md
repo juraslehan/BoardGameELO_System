@@ -12,7 +12,7 @@ First suggestion, under discussion. Nothing here is agreed yet. Agreed rules wil
 | Normal | 3 LP | 2 LP each |
 | Time limit | 2 LP | 1 LP each |
 
-If nobody has won when the agreed time limit is reached, compare in this order: strongholds, troops on board, spice, cards, living leaders.
+If nobody has won when the agreed time limit is reached, the Fremen and Guild special wins apply first, as after the last round. Only if neither applies, compare in this order: strongholds, troops on board, spice, cards, living leaders.
 
 ## Factions
 - The win variety bonus is removed. Play any faction as often as you want.

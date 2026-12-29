@@ -22,7 +22,7 @@ This is a private side project on a company subscription, so keep usage low.
 - Keep project knowledge in this repo, not in Claude memory.
 
 ## Dune data
-- `dune/data/games.csv`: one row per game. `game_order` is the timeline and starts at 0; new games take the next number. `is_league` feeds the Elo; `league` is the league number, blank for non-league games. `outcome` is `solo`, `alliance` or `tie`.
+- `dune/data/games.csv`: one row per game. `game_order` is the timeline and starts at 0; new games take the next number. `is_league` feeds the Elo; `league` is the league number, blank for non-league games. `outcome` is `solo`, `alliance` or `tie`. `win_type` is `strongholds`, `guild`, `fremen` or `prediction`, blank for a tie or if unknown.
 - `dune/data/results.csv`: one row per player per game.
 
 ## War of the Ring data

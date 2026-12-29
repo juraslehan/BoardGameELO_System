@@ -26,6 +26,7 @@ Do not edit `standings.md`, `history.md`, `updates.md` or `stats.md` by hand. Th
    | `end_round` | the round the game ended in, 1 to 10 |
    | `is_time_limit` | 1 if the game was stopped by the time limit, otherwise 0 |
    | `outcome` | `solo`, `alliance` or `tie` |
+   | `win_type` | how the game was won: `strongholds`, `guild` or `fremen` (their special win when nobody else has won by the last round or the time limit), or `prediction` (Bene Gesserit). Empty for a tie or if unknown |
 
 3. Add one row per player to the end of `dune/data/results.csv`: `game_order`, `player`, `faction`, and `won` (1 or 0). Both allies get 1 in an alliance win. Everyone gets 0 in a tie. Spell player names exactly as before, because a different spelling becomes a new player.
 4. Check the data: `py dune/check.py`. Fix anything it reports until it says OK.
@@ -43,7 +44,7 @@ Do not edit `standings.md`, `history.md`, `updates.md` or `stats.md` by hand. Th
 Example, a 5-player league game won solo in round 6:
 
 ```
-games.csv      15,1,1,5,6,0,solo
+games.csv      15,1,1,5,6,0,solo,strongholds
 results.csv    15,Stef,Atreides,1
                15,Ari,Emperor,0
                (one row for each other player)

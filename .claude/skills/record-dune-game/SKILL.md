@@ -11,6 +11,7 @@ Take what Jura already said and ask for everything missing in one message. Never
 - Every player and their faction
 - The round it ended in, and whether the time limit ended it
 - Solo win, alliance win or tie, and who won
+- How it was won: strongholds, Guild special, Fremen special or Bene Gesserit prediction
 
 Match names to the players already in `dune/data/results.csv`. If a name is new, ask whether it is a new player or another spelling. The repo is public, so use the short name only.
 

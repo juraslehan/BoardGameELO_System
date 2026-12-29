@@ -5,6 +5,7 @@ from pathlib import Path
 
 DATA = Path(__file__).parent / "data"
 WINNERS = {"solo": 1, "alliance": 2, "tie": 0}
+WIN_TYPES = {"strongholds", "guild", "fremen", "prediction", ""}
 FACTIONS = {
     "Atreides", "Bene Gesserit", "CHOAM", "Ecaz", "Emperor", "Fremen",
     "Harkonnen", "Ixian", "Moritani", "Richese", "Spacing Guild", "Tleilaxu",
@@ -35,6 +36,8 @@ def find_problems(games, results):
             "is_time_limit must be 0 or 1": g["is_time_limit"] in ("0", "1"),
             "league must be filled exactly when is_league is 1": (g["is_league"] == "1") == bool(g["league"]),
             "end_round must be 1-10": g["end_round"] in map(str, range(1, 11)),
+            "unknown win_type": g["win_type"] in WIN_TYPES,
+            "win_type must be empty for a tie": g["outcome"] != "tie" or not g["win_type"],
             "num_players does not match the result rows": g["num_players"] == str(len(rows)),
             "a player appears twice": len(players) == len(set(players)),
             "a faction appears twice": len(factions) == len(set(factions)),
