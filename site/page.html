@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitive Board Games</title>
+<style>
+:root { color-scheme: light dark; --bg: #f7f5f1; --card: #fff; --ink: #1f1d1a; --muted: #6a655d; --line: #dedad2; --context: #bdb8ae; }
+.dune { --accent: #b4520f; --mark: #c9681f; }
+.wotr { --accent: #2b6146; --mark: #a07a1c; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161513; --card: #211f1c; --ink: #f0ede7; --muted: #aaa49a; --line: #3a3732; --context: #5f5a52; }
+  .dune { --accent: #f0a262; --mark: #e08a45; }
+  .wotr { --accent: #8cc7a6; --mark: #d0a740; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+main, header { max-width: 720px; margin: auto; padding: 12px 16px; }
+h1 { font-size: 1.25rem; margin: 4px 0 12px; }
+h2 { font-size: 1.1rem; margin: 0 0 8px; }
+h3 { font-size: 1rem; margin: 16px 0 6px; }
+a { color: var(--accent); }
+nav { display: flex; gap: 6px; margin-bottom: 8px; }
+nav a { flex: 1; text-align: center; padding: 10px 2px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+#games a { border: 1px solid var(--line); font-weight: 600; }
+#games a.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+#tabs { border-bottom: 1px solid var(--line); margin-bottom: 0; }
+#tabs a { border-radius: 0; font-size: .95rem; }
+#tabs a.on { border-bottom: 3px solid var(--accent); font-weight: 600; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+th { text-align: left; color: var(--muted); font-weight: 500; }
+th, td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+.num { text-align: right; }
+.won td { font-weight: 600; }
+p { margin: 6px 0; }
+.muted { color: var(--muted); font-size: .9rem; }
+summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+select, button { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; min-width: 0; }
+button { width: 100%; }
+button.main { background: var(--accent); color: var(--bg); font-weight: 600; }
+button:disabled { opacity: .55; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; align-items: center; }
+.bar { height: 10px; border-radius: 0 4px 4px 0; background: var(--mark); }
+svg { display: block; width: 100%; }
+svg text { fill: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Competitive Board Games</h1>
+  <nav id="games"></nav>
+  <nav id="tabs"></nav>
+</header>
+<main id="page"></main>
+
+<template id="about-dune">
+  <p>Everyone starts at 1000. Before each game, the ratings and the factions give every player an expected share of the win.</p>
+  <p>Winners gain points and losers lose them. The more surprising the win, the more points move. In an alliance the two winners split the gain, and the higher rated ally usually gets a bit more of it.</p>
+  <p>Quick wins count more. Games stopped by the time limit and non-league games count less. A tie changes nothing.</p>
+  <p>The points in every game add up to zero. Ratings based on only a few games are trusted less.</p>
+</template>
+<template id="about-wotr">
+  <p>Everyone starts at 1000. Before each game, the average rating of the two partners gives each team a chance of winning.</p>
+  <p>The winning team gains points and the losing team loses them. The more surprising the win, the more points move. The higher rated partner gains more in a win and loses more in a defeat.</p>
+  <p>The individual winner gets a bonus. Rare kinds of victory and rare individual wins count more. Non-league games count less.</p>
+  <p>Ratings based on only a few games are trusted less.</p>
+</template>
+
+<script id="data" type="application/json">PAGE_DATA</script>
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const GAMES = { dune: "Dune", wotr: "War of the Ring" };
+const TABS = { rankings: "Rankings", games: "Games", statistics: "Statistics", predict: "Predict" };
+const ROLE = { dune: "Faction", wotr: "Role" };
+const page = document.getElementById("page");
+const percent = x => Math.round(x * 100) + "%";
+const signed = x => (x < 0 ? "−" : "+") + Math.abs(x).toFixed(1);
+const card = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
+const playerLink = (key, player) => `<a href="#${key}/player/${encodeURIComponent(player)}">${player}</a>`;
+let python;
+
+function table(headers, rows, numeric, classes = []) {
+  const cell = (tag, value, i) => `<${tag}${numeric.includes(i) ? ' class="num"' : ""}>${value}</${tag}>`;
+  return `<div class="scroll"><table><tr>${headers.map((h, i) => cell("th", h, i)).join("")}</tr>${rows.map((row, n) =>
+    `<tr class="${classes[n] || ""}">${row.map((v, i) => cell("td", v, i)).join("")}</tr>`).join("")}</table></div>`;
+}
+
+function markdown(text) {
+  return text.trim().split(/\n\s*\n/).slice(1).map(block => {
+    if (block.startsWith("## ")) return `<h3>${block.slice(3)}</h3>`;
+    if (!block.startsWith("|")) return `<p>${block.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`;
+    const [head, , ...rows] = block.split("\n").map(line => line.split("|").slice(1, -1).map(c => c.trim()));
+    const numeric = head.map((_, i) => i).filter(i => rows.every(r => /^[+-]?\d/.test(r[i])));
+    return table(head, rows, numeric);
+  }).join("");
+}
+
+function gameCard(key, g) {
+  const rated = "after" in g.rows[0];
+  const rows = g.rows.map(r => [playerLink(key, r.player), r.role + (r.individual ? " ★" : ""),
+    ...(rated ? [percent(r.expected), signed(r.change), Math.round(r.after)] : [])]);
+  const notes = [g.details, "winners in bold", ...(key === "wotr" ? ["★ individual win"] : [])];
+  if (!rated) notes.splice(1, 1, "no rating changes");
+  return card(`Game ${g.game}: ${g.title}`, `<p class="muted">${notes.join(" · ")}</p>` +
+    table(["Player", ROLE[key], ...(rated ? ["Expected", "Change", "Elo"] : [])], rows, [2, 3, 4], g.rows.map(r => r.won ? "won" : "")));
+}
+
+function drawChart(key, chosen) {
+  const box = document.getElementById("chart"), games = DATA[key].games;
+  const lines = DATA[key].standings.map(([player]) => ({ player, points: games.flatMap(g =>
+    g.rows.filter(r => r.player === player && "after" in r).map(r => ({ game: g.game, elo: r.after, change: r.change }))) }));
+  const all = lines.flatMap(l => l.points.map(p => p.elo)).concat(1000);
+  const low = Math.floor(Math.min(...all) / 50) * 50, high = Math.ceil(Math.max(...all) / 50) * 50;
+  const first = games[0].game, last = games.at(-1).game, width = box.clientWidth, height = 230;
+  const x = game => 40 + (game - first) / (last - first) * (width - 56);
+  const y = elo => 14 + (high - elo) / (high - low) * (height - 44);
+  const path = l => l.points.map((p, i) => `${i ? "L" : "M"}${x(p.game)},${y(p.elo)}`).join("");
+  let svg = "";
+  for (let elo = low; elo <= high; elo += 50)
+    svg += `<line x1="40" x2="${width - 16}" y1="${y(elo)}" y2="${y(elo)}" stroke="var(--line)"/><text x="34" y="${y(elo) + 4}" text-anchor="end">${elo}</text>`;
+  for (const game of [first, Math.round((first + last) / 2), last])
+    svg += `<text x="${x(game)}" y="${height - 6}" text-anchor="middle">${game}</text>`;
+  for (const l of lines.filter(l => l.player !== chosen))
+    svg += `<path d="${path(l)}" fill="none" stroke="var(--context)" stroke-width="1.5"/>`;
+  const own = lines.find(l => l.player === chosen);
+  svg += `<path d="${path(own)}" fill="none" stroke="var(--mark)" stroke-width="2.5"/>`;
+  own.points.forEach((p, i) => svg += `<circle cx="${x(p.game)}" cy="${y(p.elo)}" r="4" fill="var(--mark)" stroke="var(--card)" stroke-width="2"/>
+    <circle cx="${x(p.game)}" cy="${y(p.elo)}" r="13" fill="transparent" data-point="${i}"/>`);
+  box.innerHTML = `<svg viewBox="0 0 ${width} ${height}" height="${height}" role="img" aria-label="Elo of ${chosen} after each game">${svg}</svg>
+    <p class="muted" id="point"></p>`;
+  const show = i => {
+    const p = own.points[i];
+    document.getElementById("point").textContent = `${chosen}, game ${p.game}: ${Math.round(p.elo)} (${signed(p.change)}). Grey lines are the other players. Tap a point for its game.`;
+  };
+  show(own.points.length - 1);
+  box.querySelectorAll("[data-point]").forEach(c => c.onclick = c.onmouseenter = () => show(c.dataset.point));
+}
+
+function rankings(key) {
+  const d = DATA[key], last = d.games.at(-1);
+  page.innerHTML = card("Rankings", `<p class="muted">After game ${last.game}. Tap a player for details.</p>` +
+      table(["#", "Player", "Elo"], d.standings.map(([p, elo], i) => [i + 1, playerLink(key, p), elo]), [2])) +
+    `<h2>Last game</h2>` + gameCard(key, last) +
+    card("Elo over time", `<select id="chosen" aria-label="Player">${d.standings.map(([p]) => `<option>${p}</option>`).join("")}</select><div id="chart"></div>`) +
+    `<section><details><summary>How the Elo works</summary>${document.getElementById("about-" + key).innerHTML}</details></section>
+    <section><details><summary>Rating updates</summary>${markdown(d.updates)}</details></section>`;
+  const chosen = document.getElementById("chosen");
+  chosen.onchange = () => drawChart(key, chosen.value);
+  drawChart(key, chosen.value);
+}
+
+function games(key) {
+  page.innerHTML = [...DATA[key].games].reverse().map(g => gameCard(key, g)).join("") +
+    `<button disabled>Add result (coming soon)</button>`;
+}
+
+function statistics(key) {
+  page.innerHTML = card("Statistics", markdown(DATA[key].stats));
+}
+
+function player(key, name) {
+  const d = DATA[key], place = d.standings.findIndex(([p]) => p === name);
+  const own = d.games.flatMap(g => g.rows.filter(r => r.player === name).map(r => ({ ...r, g }))).reverse();
+  const roles = {};
+  for (const r of own) {
+    const count = roles[r.role] ||= [0, 0];
+    count[0]++;
+    count[1] += r.won;
+  }
+  page.innerHTML = card(name, `<p>Elo ${d.standings[place][1]}, place ${place + 1} of ${d.standings.length}. ${own.filter(r => r.won).length} wins in ${own.length} games.</p><div id="chart"></div>`) +
+    card(`Results by ${ROLE[key].toLowerCase()}`, table([ROLE[key], "Games", "Wins"],
+      Object.entries(roles).sort((a, b) => b[1][0] - a[1][0]).map(([role, count]) => [role, ...count]), [1, 2])) +
+    card("Games", table(["Game", "Result", ROLE[key], "Change", "Elo"], own.map(r => [r.g.game, r.g.title === "Tie" ? "Tie" : r.won ? "Won" : "Lost", r.role,
+      "after" in r ? signed(r.change) : "", "after" in r ? Math.round(r.after) : ""]), [3, 4], own.map(r => r.won ? "won" : "")));
+  drawChart(key, name);
+}
+
+const PREDICT = {
+  dune: `
+from elo import SETTINGS, expected_shares, replay
+records, _ = replay(**SETTINGS)
+result = expected_shares(lineup, records, SETTINGS["faction_scale"])`,
+  wotr: `
+from elo import replay, team_chances
+rating, played, _ = replay()
+players = list(lineup)
+result = team_chances({"Shadow": players[:2], "Free": players[2:]}, rating, played)[0]`,
+};
+
+async function runPrediction(key, lineup) {
+  python ||= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.js";
+    script.onload = () => loadPyodide().then(resolve, reject);
+    script.onerror = reject;
+    document.head.append(script);
+  });
+  const py = await python;
+  py.FS.mkdirTree(`/${key}/data`);
+  for (const [name, text] of Object.entries(DATA[key].files)) py.FS.writeFile(`/${key}/${name}`, text);
+  return JSON.parse(py.runPython(`
+import json, sys
+for name in ("check", "elo"):
+    sys.modules.pop(name, None)
+sys.path.insert(0, "/${key}")
+lineup = json.loads(${JSON.stringify(JSON.stringify(lineup))})
+${PREDICT[key]}
+sys.path.pop(0)
+json.dumps(result)`));
+}
+
+function predict(key) {
+  const d = DATA[key];
+  const names = d.standings.map(([p]) => p);
+  const options = list => list.map(v => `<option>${v}</option>`).join("");
+  const seats = key === "dune" ? [0, 1, 2, 3, 4, 5] : d.roles;
+  page.innerHTML = card("Predict a game", `<p class="muted">For fun: so far the Elo predicts no better than equal odds.</p>
+    ${seats.map(seat => `<div class="pick"><select class="player" aria-label="Player"><option value="">${key === "dune" ? "No player" : "Choose player"}</option>${options(names)}<option>New player</option></select>
+      ${key === "dune" ? `<select class="role" aria-label="Faction"><option value="">Choose faction</option>${options(d.roles)}</select>` : `<span class="role">${seat}</span>`}</div>`).join("")}
+    <button class="main" id="go">Show chances</button><div id="result" aria-live="polite"></div>`);
+  const result = document.getElementById("result");
+  document.getElementById("go").onclick = async () => {
+    const picks = [...page.querySelectorAll(".pick")].map((row, i) => {
+      const name = row.querySelector(".player").value, role = row.querySelector(".role");
+      return [name === "New player" ? `New player ${i + 1}` : name, role.value ?? role.textContent];
+    }).filter(([name]) => name);
+    const unique = i => new Set(picks.map(p => p[i])).size === picks.length;
+    if (picks.length < (key === "dune" ? 2 : 4) || picks.some(p => !p[1]) || !unique(0) || !unique(1)) {
+      result.innerHTML = `<p>Choose ${key === "dune" ? "at least two different players, each with a different faction" : "four different players"}.</p>`;
+      return;
+    }
+    result.innerHTML = "<p>Calculating. The first time takes a few seconds.</p>";
+    try {
+      const chances = await runPrediction(key, Object.fromEntries(picks));
+      const label = name => key === "dune" ? `${name} (${Object.fromEntries(picks)[name]})`
+        : name === "Shadow" ? `Shadow: ${picks[0][0]} + ${picks[1][0]}` : `Free Peoples: ${picks[2][0]} + ${picks[3][0]}`;
+      result.innerHTML = `<h3>${key === "dune" ? `Expected share of the win (equal odds: ${percent(1 / picks.length)})` : "Chance of winning"}</h3>` +
+        Object.entries(chances).sort((a, b) => b[1] - a[1]).map(([name, chance]) =>
+          `<p>${label(name)}: <b>${percent(chance)}</b></p><div class="bar" style="width:${chance * 100}%"></div>`).join("");
+    } catch {
+      python = undefined;
+      result.innerHTML = "<p>The prediction could not be loaded. Check the internet connection and try again.</p>";
+    }
+  };
+}
+
+function show() {
+  const [key = "dune", tab = "rankings", name] = location.hash.slice(1).split("/").filter(Boolean);
+  document.body.className = key;
+  const links = (items, current, href) => Object.entries(items).map(([id, label]) =>
+    `<a href="#${href(id)}"${id === current ? ' class="on" aria-current="page"' : ""}>${label}</a>`).join("");
+  document.getElementById("games").innerHTML = links(GAMES, key, id => `${id}/${tab in TABS ? tab : "rankings"}`);
+  document.getElementById("tabs").innerHTML = links(TABS, tab, id => `${key}/${id}`);
+  if (tab === "player") player(key, decodeURIComponent(name));
+  else ({ rankings, games, statistics, predict })[tab](key);
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>

@@ -1,10 +1,12 @@
 # Progress
 
-**Now:** all steps finished. Dune is complete up to game 14, War of the Ring up to game 8. The Dune league rules for league 2 are agreed (`dune/league_rules.md`). **Next:** record new games. The league standings and awards wait until league 2 starts.
+**Now:** all steps finished. Dune is complete up to game 14, War of the Ring up to game 8. The Dune league rules for league 2 are agreed (`dune/league_rules.md`). **In progress:** the website for both games, so everyone can see the results on the phone and Jura can enter them. Its plan, decisions and todos are in `WEBSITE.md`. Record new games as they come. The league standings and awards wait until league 2 starts.
 
 After game 24 in each game, review the Elo settings: K in both, the open points in `dune/decisions.md`, and the side and expansion effects in War of the Ring.
 
-Still to add: the official Fate of Erebor rules sheet from the game box, typed up from photos into `rules_full/wotr/`. Then update the `rules-question` skill, which uses an unofficial summary for now.
+## Can be done now
+- [ ] **1. Website for phone access (in progress).** Current: the first version is ready; publishing it is next, `WEBSITE.md` step 1.
+- [ ] **2. Fate of Erebor rules sheet.** Type up the official sheet from the game box into `rules_full/wotr/`, from photos Jura takes. Then update the `rules-question` skill, which uses an unofficial summary for now.
 
 ## Elo review todos (28 December 2026)
 All points are decided; only adding the columns of point 5 remains, when game 9 is recorded.
@@ -32,7 +34,5 @@ Recommended to leave alone for now: speed bonus, faction scale, and the side and
 - [x] **9. Starting similar projects:** `NEW_PROJECT.md` in the folder above this repo, with setup steps, working rules and GitHub help. It is kept outside this repo
 
 ## Later
-- Phone access for Jura: enter results, see predictions and see standings, possibly through an app. It must work without the repo and without this Claude account, as Jura has neither on the phone. Decide together with the point below on sharing with the other players, since one app could cover both
 - When league 2 starts: decide the awards with Jura, including who chooses first, and build the league standings from `dune/league_rules.md`. Separate from Elo. After each league, add its winners and final standings to `dune/league_history.md`
 - A more complex statistical and prediction model that includes interactions (player combinations, faction combinations, player with faction). It may also adjust the Elo rules, but only if it beats equal odds on unseen games (not before game 24)
-- Let the other players see the current rankings, Elo, league standings and statistics. Either an app or reports that Jura sends to the group; not decided yet
