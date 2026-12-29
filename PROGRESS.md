@@ -20,8 +20,13 @@ The review found the calculations in both games correct. It covered Dune up to g
 - [ ] **3. Dune: record how each game was won.** Strongholds, Guild special, Fremen special, Bene Gesserit prediction or time limit. Game 14 (round 10, alliance with the Guild) could be strongholds or the Guild special. Recommendation: add the column, but do not use it in the Elo yet. Ask Jura about past games; leave unknown ones blank.
 - [ ] **4. War of the Ring: record how close each game was.** Final turn, victory points captured and corruption. Recommendation: add the columns, not used in the Elo. Ask Jura about past games; leave unknown ones blank.
 - [ ] **5. War of the Ring: Free Peoples individual win, after game 24.** The rulebook gives it to whoever lost fewer victory points, which partly depends on whom the Shadow attacks. Rohan has 4 of the 5. The rarity rule already softens this. Recommendation: consider a smaller Free bonus then, no change now.
+- [ ] **6. Both games: make the Elo work with few games.** Jura's idea: possibly increase the Elo impact (higher K), because there will never be many games.
+  - Dune: 14-15 games in 2026, which was the peak year. Expect that or fewer per year.
+  - War of the Ring: 7 games in the last 2-3 months, which was the peak. Expect fewer from now on.
+  - Consequence: the planned checks at about 30 Dune games and after War of the Ring game 24 may be a year or more away, so do not rely on them to settle open questions soon.
+  - Catch: a higher K moves ratings faster but also makes single lucky games count more. K was halved from 64 to 32 for that reason.
 
-Recommended to leave alone for now: K, speed bonus, faction scale, and the side and expansion effects. The Dune Elo does not yet predict better than equal odds (1.742 against 1.740, lower is better), so there is nothing to tune against.
+Recommended to leave alone for now, apart from the K question in point 6: K, speed bonus, faction scale, and the side and expansion effects. The Dune Elo does not yet predict better than equal odds (1.742 against 1.740, lower is better), so there is nothing to tune against.
 
 ## Order of work
 - [x] **1. Foundation:** repo, split Dune data, data check, notes, War of the Ring folder
@@ -35,6 +40,8 @@ Recommended to leave alone for now: K, speed bonus, faction scale, and the side 
 - [x] **9. Starting similar projects:** `NEW_PROJECT.md` in the folder above this repo, with setup steps, working rules and GitHub help. It is kept outside this repo
 
 ## Later
+- Phone access for Jura: enter results, see predictions and see standings, possibly through an app. It must work without the repo and without this Claude account, as Jura has neither on the phone. Decide together with the point below on sharing with the other players, since one app could cover both
+- Minor: keep a short league history, just a note of who won each league, not a database. Ask Jura who officially won league 1
 - Discuss the best league points and rules for a new league, then build league standings. Separate from Elo. In progress: the suggestion, open points and questions are in `dune/league_rules_draft.md`, nothing decided yet
 - A more complex statistical and prediction model that includes interactions (player combinations, faction combinations, player with faction). It may also adjust the Elo rules, but only if it beats equal odds on unseen games (not before about 30 games)
 - Let the other players see the current rankings, Elo, league standings and statistics. Either an app or reports that Jura sends to the group; not decided yet
