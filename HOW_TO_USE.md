@@ -10,6 +10,8 @@ You need Python and git. The scripts need no extra packages. Run all commands fr
 | What happened in a game? | `dune/history.md` | `wotr/history.md` |
 | Who wins most, and with what? | `dune/stats.md` | `wotr/stats.md` |
 | How does the Elo work? | `dune/decisions.md` | `wotr/decisions.md` |
+| What are the league rules? | `dune/league_rules.md` | |
+| Who won past leagues? | `dune/league_history.md` | |
 
 Do not edit `standings.md`, `history.md`, `updates.md` or `stats.md` by hand. The scripts write them.
 

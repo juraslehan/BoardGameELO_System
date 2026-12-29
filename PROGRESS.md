@@ -1,6 +1,6 @@
 # Progress
 
-**Now:** all steps finished. Dune is complete up to game 14, War of the Ring up to game 8. **Next:** discuss the new Dune league rules (`dune/league_rules_draft.md`, review notes at the end) and record new games.
+**Now:** all steps finished. Dune is complete up to game 14, War of the Ring up to game 8. The Dune league rules for league 2 are agreed (`dune/league_rules.md`). **Next:** record new games. The league standings and awards wait until league 2 starts.
 
 After game 24 in each game, review the Elo settings: K in both, the open points in `dune/decisions.md`, and the side and expansion effects in War of the Ring.
 
@@ -33,6 +33,6 @@ Recommended to leave alone for now: speed bonus, faction scale, and the side and
 
 ## Later
 - Phone access for Jura: enter results, see predictions and see standings, possibly through an app. It must work without the repo and without this Claude account, as Jura has neither on the phone. Decide together with the point below on sharing with the other players, since one app could cover both
-- Discuss the best league points and rules for a new league, then build league standings. Separate from Elo. In progress: the suggestion, open points and questions are in `dune/league_rules_draft.md`, nothing decided yet
+- When league 2 starts: decide the awards with Jura, including who chooses first, and build the league standings from `dune/league_rules.md`. Separate from Elo. After each league, add its winners and final standings to `dune/league_history.md`
 - A more complex statistical and prediction model that includes interactions (player combinations, faction combinations, player with faction). It may also adjust the Elo rules, but only if it beats equal odds on unseen games (not before game 24)
 - Let the other players see the current rankings, Elo, league standings and statistics. Either an app or reports that Jura sends to the group; not decided yet
