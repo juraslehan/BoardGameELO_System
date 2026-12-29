@@ -21,7 +21,7 @@
 - Faction scale = 0.5 (was 0.704): a simple middle value. The order was the same for every value from 0 to 1.
 - In a faction's record a solo win counts 1 and an alliance win counts 1/2. Before, both allies' factions got a full win, so average factions looked strong.
 - Partner scale = 400: an ally gains 12.5% less when the partner is 100 points stronger. The stronger ally gains more by the same rule; this is intended.
-- The partner effect compares both allies with their factions included (before, only the partner's faction counted).
+- The partner effect compares both allies with their factions included (before, only the partner's faction counted). Since 29 December 2026 it uses the same trust-adjusted ratings as the expected result, so a high rating from few games counts less.
 - Non-league games count fully in faction records. The half weight is about player performance, so it applies to ratings and player records only.
 - A player is ranked after one game.
 - Elo carries on between leagues and never resets. League points are separate.

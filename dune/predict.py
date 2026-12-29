@@ -21,7 +21,7 @@ if __name__ == "__main__":
         unknown = set(lineup.values()) - FACTIONS
         if unknown:
             sys.exit(f"Unknown faction: {', '.join(unknown)}")
-        shares, _ = expected_shares(lineup, records, SETTINGS["faction_scale"])
+        shares = expected_shares(lineup, records, SETTINGS["faction_scale"])
         print(f"Expected share of the win (equal odds: {1 / len(lineup):.0%})")
         for p in sorted(shares, key=lambda p: -shares[p]):
             elo = f"{records[0][p]:.0f}" if p in records[0] else "new"

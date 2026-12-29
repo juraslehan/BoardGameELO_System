@@ -22,17 +22,17 @@ def trust(games):
 
 
 def expected_shares(lineup, records, faction_scale):
-    """Return each player's expected share of the win and the Elo value of their faction."""
+    """Return each player's expected share of the win."""
     rating, played, faction_wins, faction_games = records
     n = len(lineup)
-    faction_elo, strength = {}, {}
+    strength = {}
     for player, faction in lineup.items():
         games = faction_games.get(faction, 0)
         win_rate = (faction_wins.get(faction, 0) + 1) / (games + n)
-        faction_elo[player] = 400 * math.log10(win_rate * n) * faction_scale * trust(games)
+        faction_elo = 400 * math.log10(win_rate * n) * faction_scale * trust(games)
         shrunk = trust(played.get(player, 0)) * (rating.get(player, BASE) - BASE)
-        strength[player] = 10 ** ((shrunk + faction_elo[player]) / 400)
-    return {p: s / sum(strength.values()) for p, s in strength.items()}, faction_elo
+        strength[player] = 10 ** ((shrunk + faction_elo) / 400)
+    return {p: s / sum(strength.values()) for p, s in strength.items()}
 
 
 def replay(k, speed_bonus, faction_scale, partner_scale):
@@ -53,7 +53,7 @@ def replay(k, speed_bonus, faction_scale, partner_scale):
             continue
 
         lineup = {r["player"]: r["faction"] for r in rows}
-        expected, faction_elo = expected_shares(lineup, records, faction_scale)
+        expected = expected_shares(lineup, records, faction_scale)
 
         if g["is_time_limit"] == "1":
             speed = end_round / 10
@@ -67,7 +67,7 @@ def replay(k, speed_bonus, faction_scale, partner_scale):
                 change[p] = -stake * expected[p] * (2 / 3 if g["outcome"] == "alliance" else 1)
             elif g["outcome"] == "alliance":
                 partner = next(w for w in winners if w != p)
-                gap = rating[partner] + faction_elo[partner] - rating[p] - faction_elo[p]
+                gap = 400 * math.log10(expected[partner] / expected[p])
                 change[p] = stake * (1 - expected[p]) / 2 * (1 - 0.5 * gap / partner_scale)
             else:
                 change[p] = stake * (1 - expected[p])

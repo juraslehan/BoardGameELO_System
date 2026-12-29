@@ -4,6 +4,24 @@ What changed in the ratings and why, newest first.
 
 ## 2026-12-29, after game 14
 
+**Allies with few games.** No new game was played. When two allies win together, the one with the higher rating still gains a bit more. That difference is now smaller when the ratings come from only a few games, because they are less certain. All games were recalculated from the start. Ratings move by 2 points at most and the order is the same.
+
+| Player | Before | After | Change | Place |
+|---|---|---|---|---|
+| Stef | 1053 | 1051 | -2 | 1 |
+| Konrad | 1026 | 1027 | +1 | 2 |
+| Guza | 1018 | 1019 | +1 | 3 |
+| Dominik | 1012 | 1012 | +0 | 4 |
+| Ari | 1010 | 1010 | +0 | 5 |
+| Jura | 1001 | 1001 | +0 | 6 |
+| Filip | 996 | 996 | +0 | 7 |
+| Martin | 993 | 993 | +0 | 8 |
+| Severinac | 982 | 982 | +0 | 9 |
+| Oleksi | 975 | 975 | +0 | 10 |
+| Balog | 933 | 933 | +0 | 11 |
+
+## 2026-12-29, after game 14
+
 **No points out of nowhere.** No new game was played. Until now an alliance win gave the winners more points than the losers lost, so ratings slowly rose just from playing. Now the points in every game add up to zero: any extra is taken back equally from everyone who played. All games were recalculated from the start. Most ratings drop a little and the average is 1000 again, so a drop does not mean anyone played worse. Losing to an alliance now costs about as much as losing to a solo win.
 
 | Player | Before | After | Change | Place |

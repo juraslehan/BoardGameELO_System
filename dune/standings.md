@@ -4,9 +4,9 @@ After game 14. See `updates.md` for what changed and why, and `history.md` for e
 
 | # | Player | Elo |
 |---|---|---|
-| 1 | Stef | 1053 |
-| 2 | Konrad | 1026 |
-| 3 | Guza | 1018 |
+| 1 | Stef | 1051 |
+| 2 | Konrad | 1027 |
+| 3 | Guza | 1019 |
 | 4 | Dominik | 1012 |
 | 5 | Ari | 1010 |
 | 6 | Jura | 1001 |
